@@ -20,6 +20,7 @@ var voice=null;function pick(){var v=window.speechSynthesis?speechSynthesis.getV
 if(window.speechSynthesis){pick();speechSynthesis.onvoiceschanged=pick}
 function speak(t,r){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\+.*$/,''));u.lang='de-DE';if(voice)u.voice=voice;u.rate=r||1;speechSynthesis.speak(u)}
 var EM={'Gefühl':'💭','nervös':'😬','aufgeregt':'🤩','stolz':'🦁','traurig':'😢','genervt':'😤','gestresst':'🥵','Hochzeit':'💒','Führerschein':'🚗','bestehen':'✅','gratulieren':'🎉','freuen':'😄','Glückwunschkarte':'💌','Geburt':'👶'};
+function mix(q){var idx=q.options.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}return {q:q.q,why:q.why,options:idx.map(function(i){return q.options[i]}),correct:idx.indexOf(q.correct)}}
 function norm(w){if(Array.isArray(w))return {de:w[0],ar:w[1],e:w[2]};return w}
 function emoji(w){if(w.e)return w.e;for(var k in EM){if(w.de.indexOf(k)>-1)return EM[k]}return '✨'}
 function gcls(s){var m=/^(der|die|das)\b/i.exec(s);return m?' g-'+m[1].toLowerCase():' g-none'}
@@ -86,7 +87,7 @@ function quiz(i,score){
  if(i>=C.quiz.length){var m=score>=8?'ممتاز! مستواك تمام للفصل ده. 🏆':score>=5?'كويس! راجع الكروت وجرب تاني. 👍':'لا بأس، راجع الكروت والقواعد وجرب من جديد. 💪';
   qb.appendChild(el('p','good','جبت '+score+' من '+C.quiz.length));qb.appendChild(el('p','',m));
   var r=el('button','btn','إعادة الاختبار');r.onclick=function(){quiz(0,0)};qb.appendChild(r);return}
- var q=C.quiz[i];qb.appendChild(el('p','prog','سؤال '+(i+1)+' من '+C.quiz.length));
+ var q=mix(C.quiz[i]);qb.appendChild(el('p','prog','سؤال '+(i+1)+' من '+C.quiz.length));
  qb.appendChild(el('p','q','<span dir="auto">'+esc(q.q)+'</span>'));
  var box=el('div','opts'),fb=el('div'),done=false;
  q.options.forEach(function(o,k){var b=el('button','opt');b.type='button';b.setAttribute('dir','auto');b.textContent=o;
@@ -125,7 +126,7 @@ if(C.listening&&C.listening.length){
   function play(r){if(fail){sp(r);return}try{au.playbackRate=r;au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){fail=true;sp(r)})}catch(e){fail=true;sp(r)}}
   var pr=el('div','prow');var p1=el('button','btn play','▶ اسمع');p1.type='button';p1.onclick=function(){play(1)};var p2=el('button','btn play slowb','🐢 بطيء');p2.type='button';p2.onclick=function(){play(.7)};pr.appendChild(p1);pr.appendChild(p2);box.appendChild(pr);
   var tr=el('div','tr de');tr.style.display='none';tr.textContent=L.text;var answered=0;var tt=el('button','pill','📄 اعرض النص');tt.type='button';tt.onclick=function(){tr.style.display='block';tt.style.display='none'};
-  L.qs.forEach(function(q){var qd=el('div','lq');qd.appendChild(el('p','q','<span dir="auto">'+esc(q.q)+'</span>'));var ob=el('div','opts'),done=false;
+  L.qs.forEach(function(q0){var q=mix(q0);var qd=el('div','lq');qd.appendChild(el('p','q','<span dir="auto">'+esc(q.q)+'</span>'));var ob=el('div','opts'),done=false;
    q.options.forEach(function(o,k){var b=el('button','opt');b.type='button';b.setAttribute('dir','auto');b.textContent=o;b.onclick=function(){if(done)return;done=true;var ok=k===q.correct;if(ok)addXp(10);
     [].forEach.call(ob.children,function(x,j){x.className='opt'+(j===q.correct?' ok':j===k?' no':' dim')});answered++;if(answered===L.qs.length){tr.style.display='block';tt.style.display='none'}};ob.appendChild(b)});
    qd.appendChild(ob);box.appendChild(qd)});
