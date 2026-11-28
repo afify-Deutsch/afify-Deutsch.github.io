@@ -1,17 +1,3 @@
-<!doctype html><html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deutsch mit Ahmed</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="wrap" id="app"></div>
-<script src="chapters.js"></script>
-<script>
-var root=document.getElementById('app');
-function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-var th=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',th);
-var xp=localStorage.getItem('xp')||'0';
-var bar=el('div','bar');bar.appendChild(el('div','brand','<b>Deutsch</b> <span>mit Ahmed</span> 🇩🇪'));
-var tb=el('button','pill th');tb.type='button';function pt(){tb.innerHTML=th==='dark'?'🌙 ليلي':'☀️ نهاري'}pt();
-tb.onclick=function(){th=th==='dark'?'light':'dark';localStorage.setItem('theme',th);document.documentElement.setAttribute('data-theme',th);pt()};
-bar.appendChild(tb);bar.appendChild(el('span','pill xp','⚡ XP '+xp));root.appendChild(bar);
-root.appendChild(el('div','hero-box','<h1>📚 منصة تعلم الألماني</h1><p>شرح وتدريبات تفاعلية بالمصري على مستوى Netzwerk neu</p><div class="chips"><span class="chip">كروت كلمات</span><span class="chip">قواعد</span><span class="chip">اختبارات</span><span class="chip">ألعاب</span></div>'));
-var c=el('section','card c-lv');c.appendChild(el('p','label','المستوى'));c.appendChild(el('h2','','<span class="badge">A2</span> المستوى الثاني'));
-CHAPTERS.forEach(function(ch){var a=el(ch.ready?'a':'div','btn'+(ch.ready?'':' soon'),'الفصل '+ch.n+': '+ch.title+' · <span class="de">'+ch.de+'</span> '+(ch.ready?'←':'(قريبًا)'));if(ch.ready)a.href='kapitel-'+ch.n+'.html';c.appendChild(a)});
-root.appendChild(c);
-</script></body></html>
+<!doctype html><html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deutsch mit Ahmed</title><link rel="stylesheet" href="style.css?v=10"></head>
+<body data-page="index"><div class="wrap" id="app"></div>
+<script src="chapters.js?v=10"></script><script src="app.js?v=10"></script></body></html>

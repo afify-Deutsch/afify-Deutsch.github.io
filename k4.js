@@ -1,4 +1,4 @@
-window.CHAPTER = {
+(window.ALL=window.ALL||{})[4]=window.CHAPTER={
  "id": 4,
  "title": "الفصل الرابع: المشاعر",
  "de": "Große und kleine Gefühle",
