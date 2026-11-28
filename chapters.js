@@ -3,6 +3,6 @@ window.CHAPTERS = [
  {n:2,title:'بعد المدرسة',de:'Nach der Schulzeit',ready:true},
  {n:3,title:'أونلاين دايمًا؟',de:'Immer online?',ready:true},
  {n:4,title:'مشاعر كبيرة وصغيرة',de:'Große und kleine Gefühle',ready:true},
- {n:5,title:'الحياة في المدينة',de:'Leben in der Stadt',ready:false},
- {n:6,title:'عوالم الشغل',de:'Arbeitswelten',ready:false}
+ {n:5,title:'الحياة في المدينة',de:'Leben in der Stadt',ready:true},
+ {n:6,title:'عوالم الشغل',de:'Arbeitswelten',ready:true}
 ];
