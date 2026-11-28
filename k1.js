@@ -2,7 +2,7 @@
 id:1,title:"الفصل الأول: وإنت بتشتغل إيه؟",de:"Und was machst du?",level:"Netzwerk neu A2 · مستوى A2.1",
 intro:"تعرّف على نفسك، احكي عن شغلك ودراستك وحياتك اللي فاتت، وأعزم صحابك أو اعتذر. نفس موضوعات الفصل بس بصياغتنا.",
 words:[
-["der Beruf (-e)","المهنة / الشغلانة","💼"],["die Ausbildung (-en)","التدريب المهني / الدراسة المهنية","🎓"],["der Bankkaufmann ("-er)","موظف بنك","🏦"],["die Bankkauffrau (-en)","موظفة بنك","🏦"],
+["der Beruf (-e)","المهنة / الشغلانة","💼"],["die Ausbildung (-en)","التدريب المهني / الدراسة المهنية","🎓"],["der Bankkaufmann (¨-er)","موظف بنك","🏦"],["die Bankkauffrau (-en)","موظفة بنك","🏦"],
 ["der Augenoptiker (-)","أخصائي نظارات","👓"],["der Rentner (-)","واحد على المعاش","👴"],["die Rentnerin (-nen)","واحدة على المعاش","👵"],["das Pferd (-e)","الحصان","🐴"],
 ["reiten (ist geritten)","يركب خيل","🏇"],["renovieren","يجدد / يرمم (بيت)","🛠️"],["liegen (hat gelegen)","يتمدد / يكون موجود","🛋️"],["das Stadtzentrum (-zentren)","وسط البلد","🏙️"],
 ["das Land (Sg.)","الريف","🌾"],["fließend","بطلاقة","🗣️"],["geboren","مولود","🍼"],["geschieden","مطلّق","💔"],
@@ -10,11 +10,11 @@ words:[
 ["die Arbeit (-en)","الشغل","🧰"],["die Note (-n)","الدرجة (في الدراسة)","📝"],["die Mathematik (Sg.)","الرياضيات","➗"],["die Biologie (Sg.)","الأحياء","🧬"],
 ["der Verein (-e)","النادي / الجمعية","⚽"],["mieten","يستأجر","🔑"],["organisieren","ينظّم","📋"],["teilnehmen (nimmt teil)","يشارك","🙋"],
 ["beenden","ينهي","🏁"],["abschließen (schließt ab)","يخلّص ويحصل على شهادة","📜"],["zusammenleben (lebt zusammen)","يعيشوا مع بعض","🏠"],["sich anmelden (meldet sich an)","يسجّل / يقدّم اشتراك","✍️"],
-["die Grippe (-n)","الأنفلونزا","🤒"],["die Überstunde (-n)","ساعة شغل زيادة","⏰"],["der Flohmarkt ("-e)","سوق الحاجات المستعملة","🧺"],["absagen (sagt ab)","يعتذر / يلغي","❌"],
+["die Grippe (-n)","الأنفلونزا","🤒"],["die Überstunde (-n)","ساعة شغل زيادة","⏰"],["der Flohmarkt (¨-e)","سوق الحاجات المستعملة","🧺"],["absagen (sagt ab)","يعتذر / يلغي","❌"],
 ["zusagen (sagt zu)","يوافق على دعوة","✅"],["vorschlagen (schlägt vor)","يقترح","💡"],["einverstanden sein","موافق","🤝"],["ändern","يغيّر","🔄"],
-["gemeinsam","مع بعض","👫"],["weil","لأن","❓"],["der Hauptsatz ("-e)","الجملة الرئيسية","🧱"],["der Nebensatz (¨-e)","الجملة الفرعية","🧩"],
-["die Reservierung (-en)","الحجز","📅"],["der Eingang ("-e)","المدخل","🚪"],["das Handy (-s)","الموبايل","📱"],["der Platz (¨-e)","المكان / الكرسي","💺"],
-["die Angst ("-e)","الخوف","😨"],["fühlen","يحس","💓"],["das WC (-s)","الحمام","🚻"],["bitter","مرّ","🍫"],["salzig","مالح","🧂"],["sauer","حامض","🍋"],["scharf","حار / حرّاق","🌶️"]
+["gemeinsam","مع بعض","👫"],["weil","لأن","❓"],["der Hauptsatz (¨-e)","الجملة الرئيسية","🧱"],["der Nebensatz (¨-e)","الجملة الفرعية","🧩"],
+["die Reservierung (-en)","الحجز","📅"],["der Eingang (¨-e)","المدخل","🚪"],["das Handy (-s)","الموبايل","📱"],["der Platz (¨-e)","المكان / الكرسي","💺"],
+["die Angst (¨-e)","الخوف","😨"],["fühlen","يحس","💓"],["das WC (-s)","الحمام","🚻"],["bitter","مرّ","🍫"],["salzig","مالح","🧂"],["sauer","حامض","🍋"],["scharf","حار / حرّاق","🌶️"]
 ],
 grammar:[
 {title:"١. الماضي بـ Perfekt",sub:"haben / sein + Partizip II",text:"الماضي في الكلام العادي: فعل مساعد (haben أو sein) في التاني، والتصريف التالت (Partizip II) في آخر الجملة. أغلب الأفعال بـ haben. أفعال الحركة والتغيير (gehen, fahren, reiten, werden) بـ sein.",examples:[
