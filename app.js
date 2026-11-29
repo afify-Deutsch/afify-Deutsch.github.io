@@ -25,7 +25,9 @@ bar.appendChild(tb);
 var xe=el('span','pill xp');function paintX(){xe.innerHTML='⚡ XP '+XP.get()}paintX();bar.appendChild(xe);
 var taps=[];xe.onclick=function(){var now=Date.now();taps=taps.filter(function(t){return now-t<3000});taps.push(now);
  if(taps.length>=5){taps=[];localStorage.setItem('unlockAll',unlockAll()?'0':'1');location.reload()}};
-function xp(n,key){if(XP.once(key,n)){paintX();return true}return false}
+function xp(n,key){if(XP.once(key,n)){paintX();if(window.LB)LB.sync(XP.get());return true}return false}
+if(window.LB)LB.sync(XP.get());
+var lbA=el('a','pill lb','\ud83c\udfc6');lbA.href='leaderboard.html';lbA.title='\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062a\u0635\u062f\u0631\u064a\u0646';bar.appendChild(lbA);
 if(PAGE!=='index'){var back=el('a','pill back','← كل الفصول');back.href='index.html';bar.appendChild(back)}
 var voice=null;function pick(){var v=window.speechSynthesis?speechSynthesis.getVoices():[];voice=null;for(var i=0;i<v.length;i++){if(/^de/i.test(v[i].lang)){voice=v[i];break}}}
 if(window.speechSynthesis){pick();speechSynthesis.onvoiceschanged=pick}
@@ -79,6 +81,45 @@ if(PAGE==='dict'){
  items.sort(function(a,b){return plain(a.de.replace(/^(der|die|das)\s+/i,'')).localeCompare(plain(b.de.replace(/^(der|die|das)\s+/i,'')))});
  addHead('🔎 القاموس','كل كلمات الفصول من ١ لـ ٦ مع المعنى بالعربي ونطق عادي وبطيء',['<i class="tag t-der">der</i>','<i class="tag t-die">die</i>','<i class="tag t-das">das</i>']);
  var dc=el('section','card c-words');root.appendChild(dc);dictList(dc,items,chips);
+ root.appendChild(fbCard());return;
+}
+if(PAGE==='leaderboard'){
+ document.title='لوحة المتصدرين | Deutsch mit Ahmed';
+ addHead('🏆 لوحة المتصدرين','أعلى النقاط (XP) بين اللي بيتدربوا على الموقع. سجّل اسم مستعار عشان تظهر هنا، من غير إيميل ولا باسورد.',['🏆 المتصدرين','⚡ XP','مجاني']);
+ var period='total',me=LB.player();
+ var bc=card('الترتيب','أعلى ٥٠ لاعب','c-quiz');
+ var chips=el('div','chips fl');
+ [['total','الكلي'],['week','هذا الأسبوع']].forEach(function(pp,i){var b=el('button','chip fchip'+(i===0?' on':''),pp[1]);b.type='button';b.onclick=function(){period=pp[0];[].forEach.call(chips.children,function(x){x.className='chip fchip'});b.className='chip fchip on';draw()};chips.appendChild(b)});
+ bc.appendChild(chips);
+ var list=el('div');bc.appendChild(list);
+ var meNote=el('p','note');bc.appendChild(meNote);
+ function draw(){list.innerHTML='';list.appendChild(el('p','note','بنحمّل الترتيب...'));
+  LB.board(period).then(function(rows){list.innerHTML='';
+   if(!rows.length){list.appendChild(el('p','note','لسه مفيش نقاط متسجلة '+(period==='week'?'الأسبوع ده':'')+'. ابدأ تدريب وكن أول واحد! 💪'));return}
+   rows.forEach(function(r,i){var row=el('div','lbrow'+(me&&r.nickname===me.nickname?' me':''));
+    var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
+    row.appendChild(el('span','lbrank',medal));
+    row.appendChild(el('span','lbnick',esc(r.nickname)));
+    row.appendChild(el('span','lbxp','⚡ '+r.xp));
+    list.appendChild(row)})})
+  .catch(function(){list.innerHTML='';list.appendChild(el('p','bad-t','حصلت مشكلة في الاتصال بالسيرفر. جرب تاني بعد شوية.'))})}
+ var rc=card('شارك','✍️ سجّل اسمك المستعار','c-reg');
+ var nr=el('div','nickrow');var ni=el('input');ni.type='text';ni.maxLength=24;ni.placeholder='اسمك المستعار (من ٢ لـ ٢٤ حرف)';ni.setAttribute('dir','auto');
+ var nb=el('button','btn','سجّلني 🚀');nb.type='button';
+ nr.appendChild(ni);nr.appendChild(nb);rc.appendChild(nr);
+ var nres=el('div');rc.appendChild(nres);
+ function paintMe(){me=LB.player();
+  rc.style.display=me?'none':'';
+  if(me)meNote.innerHTML='إنت مسجل باسم <b>'+esc(me.nickname)+'</b> ومعاك ⚡ '+XP.get()+' XP. نقاطك بتتسجل لوحدها كل ما تكسب.';
+  else meNote.textContent='نقاطك بتتحفظ على جهازك حاليًا. سجّل اسم مستعار تحت عشان تظهر في الترتيب.'}
+ nb.onclick=function(){var nick=ni.value.trim();nres.innerHTML='';
+  if(nick.length<2){nres.appendChild(el('p','bad-t','اكتب اسم من حرفين على الأقل.'));return}
+  nb.disabled=true;nb.textContent='بنسجّل...';
+  LB.register(nick).then(function(p){LB.sync(XP.get());paintMe();draw();
+   nres.appendChild(el('p','good','تمام يا '+esc(p.nickname)+'! اتسجلت ونقاطك هتظهر في الترتيب 🎉'))})
+  .catch(function(m){nres.appendChild(el('p','bad-t',m==='nickname_taken'?'الاسم ده محجوز، جرب اسم تاني.':'حصلت مشكلة. جرب تاني.'))})
+  .then(function(){nb.disabled=false;nb.textContent='سجّلني 🚀'})};
+ paintMe();draw();
  root.appendChild(fbCard());return;
 }
 if(PAGE==='feedback'){

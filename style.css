@@ -83,3 +83,12 @@ html[data-theme=light] .wm .ar{color:#0f766e}
 .pres .good,.pres .bad-t{margin:6px 0 0;font-size:14px}
 .pres .sp{width:38px;height:38px;font-size:16px;margin-top:6px}
 .wta{width:100%;border:2px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);font:inherit;padding:12px;line-height:1.8}
+.pill.lb{border-color:#f59e0b;color:#f59e0b;text-decoration:none}
+.lbrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin:6px 0;background:var(--card2)}
+.lbrow.me{border-color:#f59e0b;box-shadow:0 0 0 1px #f59e0b}
+.lbrank{font-weight:900;min-width:36px;text-align:center;font-size:18px}
+.lbnick{flex:1;font-weight:700;overflow-wrap:anywhere}
+.lbxp{color:#38bdf8;font-weight:800;white-space:nowrap}
+.nickrow{display:flex;gap:8px;flex-wrap:wrap}
+.nickrow input{flex:1;min-width:180px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
+.nickrow .btn{margin-top:0;min-height:44px}
