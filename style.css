@@ -100,3 +100,10 @@ html[data-theme=light] .wm .ar{color:#0f766e}
 .admact{display:flex;gap:6px}
 .admact .pill{font-size:13px;padding:5px 12px}
 .pill.danger{border-color:var(--no);color:var(--no)}
+.codebox{display:flex;justify-content:center;margin:4px 0 12px}
+.codeval{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:900;letter-spacing:.18em;direction:ltr;background:var(--card2);border:2px dashed #06b6d4;border-radius:16px;padding:10px 20px;color:#22d3ee;user-select:all}
+html[data-theme=light] .codeval{color:#0e7490}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;direction:ltr;display:inline-block}
+.note a{color:#38bdf8;font-weight:800}
+html[data-theme=light] .note a{color:#0369a1}
+.prow2 .btn{flex:1;margin-top:0}

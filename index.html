@@ -46,6 +46,20 @@ html[data-theme=light] .lp-lb{color:#b45309}
 html[data-theme=light] .lp-foot{color:#475569}
 html[data-theme=light] h1 em{background:linear-gradient(115deg,#0284c7,#7c3aed 50%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme=light] .lp-feats li{background:#fff}
+.lp-code-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:16px;border:1.5px dashed var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
+.lp-code-btn:active{transform:scale(.99)}
+.lp-code{display:flex;flex-direction:column;gap:8px;margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px}
+.lp-code[hidden]{display:none}
+.lp-code input{height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:18px;font-weight:800;letter-spacing:.12em;text-align:center;padding:0 12px;outline:none}
+.lp-code input:focus{border-color:#38bdf8}
+.lp-code input::placeholder{letter-spacing:0;font-weight:600;font-size:15px;color:var(--ink2)}
+.lp-code button{height:48px;border-radius:14px;border:0;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.lp-code-msg{margin:0;font-size:13.5px;font-weight:700;text-align:center}
+.lp-code-msg:empty{display:none}
+.lp-code-msg.err{color:#f87171}
+.lp-code-msg.ok{color:#4ade80}
+html[data-theme=light] .lp-code-msg.err{color:#b91c1c}
+html[data-theme=light] .lp-code-msg.ok{color:#15803d}
 @media (prefers-reduced-motion:reduce){.lp-cta{animation:none}}
 </style>
 </head>
@@ -68,11 +82,40 @@ html[data-theme=light] .lp-feats li{background:#fff}
     </ul>
     <a class="lp-cta" href="platform.html">ادخل المنصة <span>←</span></a>
     <p class="lp-hint">مجاني · من غير تسجيل دخول</p>
+    <button class="lp-code-btn" id="codeToggle" type="button">🔑 عندك كود استرجاع؟</button>
+    <form class="lp-code" id="codeForm" hidden novalidate>
+      <input id="codeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="اكتب الكود (٨ حروف وأرقام)" dir="ltr" aria-label="كود الاسترجاع">
+      <button type="submit" id="codeGo">استرجع وادخل</button>
+      <p class="lp-code-msg" id="codeMsg" role="status"></p>
+    </form>
     <a class="lp-lb" href="leaderboard.html">🏆 شوف لوحة المتصدرين</a>
   </section>
 
   <footer class="lp-foot">المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب.</footer>
 </main>
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="lb.js?v=23"></script>
+<script>
+try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+(function(){
+ var tg=document.getElementById('codeToggle'),f=document.getElementById('codeForm'),inp=document.getElementById('codeInput'),go=document.getElementById('codeGo'),msg=document.getElementById('codeMsg');
+ function open(show){f.hidden=!show;tg.textContent=show?'✕ إخفاء':'🔑 عندك كود استرجاع؟';if(show)setTimeout(function(){inp.focus()},60)}
+ tg.onclick=function(){open(f.hidden)};
+ f.onsubmit=function(e){e.preventDefault();
+  var code=inp.value.replace(/[^A-Za-z0-9]/g,'');
+  msg.className='lp-code-msg';msg.textContent='';
+  if(code.length<6){msg.className='lp-code-msg err';msg.textContent='اكتب الكود كامل (٨ حروف وأرقام).';return}
+  go.disabled=true;go.textContent='بسترجع...';
+  LB.restore(code).then(function(r){
+    LB.applyRestore(r);
+    msg.className='lp-code-msg ok';msg.textContent='رجعت يا '+r.nickname+'! ⚡ '+r.xp+' XP — بندخّلك المنصة...';
+    setTimeout(function(){location.href='platform.html'},900);
+  }).catch(function(err){
+    msg.className='lp-code-msg err';
+    msg.textContent=(err==='banned')?'الحساب ده محظور.':'الكود مش صح. اتأكد منه وجرب تاني.';
+  }).then(function(){go.disabled=false;go.textContent='استرجع وادخل'});
+ };
+ if(location.hash==='#code')open(true);
+})();
+</script>
 </body>
 </html>

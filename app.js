@@ -11,6 +11,7 @@ var XP=(function(){
  try{done=JSON.parse(localStorage.getItem('xpDone')||'{}')}catch(e){done={}}
  function save(){localStorage.setItem('xp',String(total));localStorage.setItem('xpDone',JSON.stringify(done))}
  return{get:function(){return total},
+  keys:function(){return Object.keys(done)},
   once:function(key,n){if(done[key])return false;done[key]=Date.now();total+=n;save();return true}};
 })();
 var UNLOCK={1:0,2:150,3:300,4:450,5:600,6:750};
@@ -25,8 +26,8 @@ bar.appendChild(tb);
 var xe=el('span','pill xp');function paintX(){xe.innerHTML='⚡ XP '+XP.get()}paintX();bar.appendChild(xe);
 var taps=[];xe.onclick=function(){var now=Date.now();taps=taps.filter(function(t){return now-t<3000});taps.push(now);
  if(taps.length>=5){taps=[];localStorage.setItem('unlockAll',unlockAll()?'0':'1');location.reload()}};
-function xp(n,key){if(XP.once(key,n)){paintX();if(window.LB)LB.sync(XP.get());return true}return false}
-if(window.LB)LB.sync(XP.get());
+function xp(n,key){if(XP.once(key,n)){paintX();if(window.LB)LB.sync(XP.get(),XP.keys());return true}return false}
+if(window.LB)LB.sync(XP.get(),XP.keys());
 var lbA=el('a','pill lb','\ud83c\udfc6');lbA.href='leaderboard.html';lbA.title='\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062a\u0635\u062f\u0631\u064a\u0646';bar.appendChild(lbA);
 if(PAGE!=='index'){var back=el('a','pill back','← كل الفصول');back.href='platform.html';bar.appendChild(back)}
 var voice=null;function pick(){var v=window.speechSynthesis?speechSynthesis.getVoices():[];voice=null;for(var i=0;i<v.length;i++){if(/^de/i.test(v[i].lang)){voice=v[i];break}}}
@@ -62,6 +63,7 @@ if(PAGE==='index'){
  var nu=nextUnlock();
  if(nu)root.appendChild(el('p','note','اجمع ⚡ XP من التدريبات (أول إجابة صح في كل تمرين بتحسب) عشان تفتح <b>الفصل '+nu.n+'</b> عند '+nu.need+' XP. معاك دلوقتي '+XP.get()+'.'));
  else root.appendChild(el('p','note','كل الفصول اتفتحت ليك. كمّل تدريبات واجمع XP! 🏆'));
+ root.appendChild(el('p','note','مسحت بيانات المتصفح أو دخلت من جهاز تاني؟ <a href="leaderboard.html#restore">استرجع نقاطك بكود الاسترجاع</a>.'));
  var dl=el('a','btn dictbtn','🔎 القاموس: دوّر على أي كلمة وسمع نطقها');dl.href='woerterbuch.html';root.appendChild(dl);
  root.appendChild(fbCard());
  var lv=card('المستوى','<span class="badge">A2.1</span> الفصول من ١ لـ ٦','c-lv');
@@ -95,7 +97,7 @@ if(PAGE==='leaderboard'){
  var meNote=el('p','note');bc.appendChild(meNote);
  function draw(){list.innerHTML='';list.appendChild(el('p','note','بنحمّل الترتيب...'));
   var lp=LB.player();
-  (lp?LB.syncNow(XP.get()):Promise.resolve(0)).then(function(){LB.board(period).then(function(rows){list.innerHTML='';
+  (lp?LB.syncNow(XP.get(),XP.keys()):Promise.resolve(0)).then(function(){LB.board(period).then(function(rows){list.innerHTML='';
    if(!rows.length){list.appendChild(el('p','note','لسه مفيش نقاط متسجلة '+(period==='week'?'الأسبوع ده':'')+'. ابدأ تدريب وكن أول واحد! 💪'));return}
    rows.forEach(function(r,i){var row=el('div','lbrow'+(me&&r.nickname===me.nickname?' me':''));
     var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
@@ -109,18 +111,52 @@ if(PAGE==='leaderboard'){
  var nb=el('button','btn','سجّلني 🚀');nb.type='button';
  nr.appendChild(ni);nr.appendChild(nb);rc.appendChild(nr);
  var nres=el('div');rc.appendChild(nres);
+ var cc=card('الاسترجاع','🔑 كود الاسترجاع بتاعك','c-dict');
+ var codeBox=el('div','codebox');var codeVal=el('div','codeval','—');codeBox.appendChild(codeVal);cc.appendChild(codeBox);
+ var cbtns=el('div','prow2');var cpb=el('button','btn','📋 انسخ الكود');cpb.type='button';var rnb=el('button','btn slowb','🔄 كود جديد');rnb.type='button';
+ cbtns.appendChild(cpb);cbtns.appendChild(rnb);cc.appendChild(cbtns);
+ cc.appendChild(el('p','note','احفظ الكود ده. لو مسحت بيانات المتصفح أو دخلت من موبايل تاني، اكتبه في خانة الاسترجاع تحت وهترجع نقاطك وتقدمك زي ما هما. الكود مش بيخلص، وينفع تستخدمه أكتر من مرة وعلى أكتر من جهاز.'));
+ var cres=el('div');cc.appendChild(cres);
+ function paintCode(){var p=LB.player();codeVal.textContent=(p&&p.code)?p.code:'—'}
+ cpb.onclick=function(){var p=LB.player();if(!p||!p.code)return;cres.innerHTML='';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.code).then(function(){cres.innerHTML='<p class="good">اتنسخ ✅</p>'}).catch(function(){cres.innerHTML='<p class="note">انسخه بإيدك من فوق.</p>'})}
+  else cres.innerHTML='<p class="note">انسخه بإيدك من فوق.</p>'};
+ var armed=false,armT=null;
+ rnb.onclick=function(){var p=LB.player();if(!p)return;
+  if(!armed){armed=true;rnb.textContent='متأكد؟ القديم هيتلغي';armT=setTimeout(function(){armed=false;rnb.textContent='🔄 كود جديد'},4000);return}
+  clearTimeout(armT);armed=false;rnb.disabled=true;rnb.textContent='بنجدد...';
+  LB.rotate().then(function(c){paintCode();cres.innerHTML='<p class="good">الكود الجديد: <b class="mono">'+esc(c)+'</b> — الكود القديم بطّل يشتغل.</p>'})
+   .catch(function(){cres.innerHTML='<p class="bad-t">حصلت مشكلة، جرب تاني.</p>'})
+   .then(function(){rnb.disabled=false;rnb.textContent='🔄 كود جديد'})};
+ var rr=card('استرجاع','📥 عندك كود استرجاع؟','c-write');rr.id='restore';
+ rr.appendChild(el('p','note','دخلت من جهاز جديد أو مسحت بيانات المتصفح؟ اكتب الكود اللي حفظته وهترجع نقاطك وتقدمك زي ما هما.'));
+ var rrow=el('div','nickrow');var ri=el('input');ri.type='text';ri.maxLength=12;ri.placeholder='مثال: 7K4M9QP2';ri.setAttribute('dir','ltr');
+ var rb2=el('button','btn','استرجع 🔑');rb2.type='button';
+ rrow.appendChild(ri);rrow.appendChild(rb2);rr.appendChild(rrow);
+ var rres=el('div');rr.appendChild(rres);
+ rb2.onclick=function(){var code=ri.value.trim();rres.innerHTML='';
+  if(code.replace(/[^A-Za-z0-9]/g,'').length<6){rres.appendChild(el('p','bad-t','اكتب الكود كامل (٨ حروف وأرقام).'));return}
+  rb2.disabled=true;rb2.textContent='بسترجع...';
+  LB.restore(code).then(function(r){LB.applyRestore(r);
+    rres.innerHTML='<p class="good">رجعت يا '+esc(r.nickname)+'! ⚡ '+Math.max(0,r.xp)+' XP. بنحدّث الصفحة...</p>';
+    setTimeout(function(){location.reload()},1000)})
+   .catch(function(m){rres.appendChild(el('p','bad-t',m==='banned'?'الحساب ده محظور.':'الكود مش صح. اتأكد منه وجرب تاني.'))})
+   .then(function(){rb2.disabled=false;rb2.textContent='استرجع 🔑'})};
  function paintMe(){me=LB.player();
   rc.style.display=me?'none':'';
+  cc.style.display=me?'':'none';
+  if(me)paintCode();
   if(me)meNote.innerHTML='إنت مسجل باسم <b>'+esc(me.nickname)+'</b> ومعاك ⚡ '+XP.get()+' XP. نقاطك بتتسجل لوحدها كل ما تكسب.';
   else meNote.textContent='نقاطك بتتحفظ على جهازك حاليًا. سجّل اسم مستعار تحت عشان تظهر في الترتيب.'}
  nb.onclick=function(){var nick=ni.value.trim();nres.innerHTML='';
   if(nick.length<2){nres.appendChild(el('p','bad-t','اكتب اسم من حرفين على الأقل.'));return}
   nb.disabled=true;nb.textContent='بنسجّل...';
-  LB.register(nick).then(function(p){LB.sync(XP.get());paintMe();draw();
+  LB.register(nick).then(function(p){LB.sync(XP.get(),XP.keys());paintMe();draw();
    nres.appendChild(el('p','good','تمام يا '+esc(p.nickname)+'! اتسجلت ونقاطك هتظهر في الترتيب 🎉'))})
   .catch(function(m){nres.appendChild(el('p','bad-t',m==='nickname_taken'?'الاسم ده محجوز، جرب اسم تاني.':'حصلت مشكلة. جرب تاني.'))})
   .then(function(){nb.disabled=false;nb.textContent='سجّلني 🚀'})};
  paintMe();draw();
+ if(location.hash==='#restore'){setTimeout(function(){try{rr.scrollIntoView({behavior:'smooth',block:'center'});ri.focus()}catch(e){}},400)}
  root.appendChild(fbCard());return;
 }
 if(PAGE==='admin'){
