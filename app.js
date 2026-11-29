@@ -17,7 +17,7 @@ var UNLOCK={1:0,2:150,3:300,4:450,5:600,6:750};
 function unlockAll(){return localStorage.getItem('unlockAll')==='1'}
 function nextUnlock(){for(var n=1;n<=6;n++){if(XP.get()<UNLOCK[n])return {n:n,need:UNLOCK[n]}}return null}
 var bar=el('div','bar');root.appendChild(bar);
-bar.appendChild(el('div','brand','<b>Deutsch</b> <span>mit Ahmed</span> 🇩🇪'));
+var br=el(PAGE==='index'?'a':'div','brand','<b>Deutsch</b> <span>mit Ahmed</span> 🇩🇪');if(PAGE==='index'){br.href='index.html';br.title='الصفحة الرئيسية'}bar.appendChild(br);
 var tb=el('button','pill th');tb.type='button';
 function paintT(){tb.innerHTML=th==='dark'?'🌙 ليلي':'☀️ نهاري'}paintT();
 tb.onclick=function(){th=th==='dark'?'light':'dark';localStorage.setItem('theme',th);document.documentElement.setAttribute('data-theme',th);paintT()};
@@ -28,7 +28,7 @@ var taps=[];xe.onclick=function(){var now=Date.now();taps=taps.filter(function(t
 function xp(n,key){if(XP.once(key,n)){paintX();if(window.LB)LB.sync(XP.get());return true}return false}
 if(window.LB)LB.sync(XP.get());
 var lbA=el('a','pill lb','\ud83c\udfc6');lbA.href='leaderboard.html';lbA.title='\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062a\u0635\u062f\u0631\u064a\u0646';bar.appendChild(lbA);
-if(PAGE!=='index'){var back=el('a','pill back','← كل الفصول');back.href='index.html';bar.appendChild(back)}
+if(PAGE!=='index'){var back=el('a','pill back','← كل الفصول');back.href='platform.html';bar.appendChild(back)}
 var voice=null;function pick(){var v=window.speechSynthesis?speechSynthesis.getVoices():[];voice=null;for(var i=0;i<v.length;i++){if(/^de/i.test(v[i].lang)){voice=v[i];break}}}
 if(window.speechSynthesis){pick();speechSynthesis.onvoiceschanged=pick}
 function speak(t,r){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\+.*$/,''));u.lang='de-DE';if(voice)u.voice=voice;u.rate=r||1;speechSynthesis.speak(u)}
