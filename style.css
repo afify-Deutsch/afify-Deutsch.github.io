@@ -65,3 +65,21 @@ html[data-theme=light] .wm .ar{color:#0f766e}
 .chbtn{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card2);border:2px solid var(--c);border-radius:18px;padding:12px 14px;margin:10px 0;font-weight:800}
 .chbtn b{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .chbtn span{flex:1;line-height:1.5}.chbtn em{font-style:normal;color:var(--c)}.sm{font-size:13px;color:var(--ink2);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.toc a{border:1.5px solid var(--line);background:var(--pill);color:var(--ink);border-radius:99px;padding:5px 13px;font-size:14px;font-weight:700;text-decoration:none}
+.sec-h{margin:18px 0 10px;color:var(--c);border-inline-start:5px solid var(--c);padding-inline-start:10px}
+.chbtn.lock{opacity:.65;border-style:dashed}
+.fbbtn{background:linear-gradient(135deg,#f59e0b,#ef4444)!important;font-size:17px;margin:0 0 6px}
+.c-pics{--c:#f59e0b;--cbg:rgba(245,158,11,.2)}
+.c-write{--c:#84cc16;--cbg:rgba(132,204,22,.2)}
+.picgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.picitem{border:2px solid var(--line);border-radius:18px;padding:10px;background:var(--card2);display:flex;flex-direction:column;gap:8px}
+.picitem.done{border-color:var(--ok)}
+.picitem img{width:100%;border-radius:12px;display:block;background:#fff}
+.phint{align-self:flex-start;border:1.5px solid var(--line);background:var(--pill);color:var(--ink);border-radius:99px;padding:3px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.prow2{display:flex;gap:8px}
+.pinp{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:8px 12px}
+.pok{width:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#22c55e,#14b8a6);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.pres .good,.pres .bad-t{margin:6px 0 0;font-size:14px}
+.pres .sp{width:38px;height:38px;font-size:16px;margin-top:6px}
+.wta{width:100%;border:2px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);font:inherit;padding:12px;line-height:1.8}
