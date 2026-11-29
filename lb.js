@@ -7,7 +7,8 @@ window.LB=(function(){
  var timer=null;
  function sync(xp){var p=player();if(!p)return;if(timer)clearTimeout(timer);
   timer=setTimeout(function(){rpc('submit_score',{p_id:p.id,p_secret:p.secret,p_xp:xp}).catch(function(){})},1200)}
+ function syncNow(xp){var p=player();if(!p)return Promise.resolve(0);return rpc('submit_score',{p_id:p.id,p_secret:p.secret,p_xp:xp}).catch(function(){return 0})}
  function register(nick){return rpc('register_player',{p_nickname:nick}).then(function(rows){var p={id:rows[0].id,secret:rows[0].secret,nickname:nick};localStorage.setItem('lbPlayer',JSON.stringify(p));return p})}
  function board(period){return rpc('get_leaderboard',{p_period:period})}
- return{player:player,register:register,sync:sync,board:board};
+ return{player:player,register:register,sync:sync,syncNow:syncNow,board:board};
 })();

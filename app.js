@@ -94,7 +94,8 @@ if(PAGE==='leaderboard'){
  var list=el('div');bc.appendChild(list);
  var meNote=el('p','note');bc.appendChild(meNote);
  function draw(){list.innerHTML='';list.appendChild(el('p','note','بنحمّل الترتيب...'));
-  LB.board(period).then(function(rows){list.innerHTML='';
+  var lp=LB.player();
+  (lp?LB.syncNow(XP.get()):Promise.resolve(0)).then(function(){LB.board(period).then(function(rows){list.innerHTML='';
    if(!rows.length){list.appendChild(el('p','note','لسه مفيش نقاط متسجلة '+(period==='week'?'الأسبوع ده':'')+'. ابدأ تدريب وكن أول واحد! 💪'));return}
    rows.forEach(function(r,i){var row=el('div','lbrow'+(me&&r.nickname===me.nickname?' me':''));
     var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
@@ -102,7 +103,7 @@ if(PAGE==='leaderboard'){
     row.appendChild(el('span','lbnick',esc(r.nickname)));
     row.appendChild(el('span','lbxp','⚡ '+r.xp));
     list.appendChild(row)})})
-  .catch(function(){list.innerHTML='';list.appendChild(el('p','bad-t','حصلت مشكلة في الاتصال بالسيرفر. جرب تاني بعد شوية.'))})}
+  .catch(function(){list.innerHTML='';list.appendChild(el('p','bad-t','حصلت مشكلة في الاتصال بالسيرفر. جرب تاني بعد شوية.'))})})}
  var rc=card('شارك','✍️ سجّل اسمك المستعار','c-reg');
  var nr=el('div','nickrow');var ni=el('input');ni.type='text';ni.maxLength=24;ni.placeholder='اسمك المستعار (من ٢ لـ ٢٤ حرف)';ni.setAttribute('dir','auto');
  var nb=el('button','btn','سجّلني 🚀');nb.type='button';
