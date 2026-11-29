@@ -92,3 +92,11 @@ html[data-theme=light] .wm .ar{color:#0f766e}
 .nickrow{display:flex;gap:8px;flex-wrap:wrap}
 .nickrow input{flex:1;min-width:180px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
 .nickrow .btn{margin-top:0;min-height:44px}
+.admrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin:6px 0;background:var(--card2);flex-wrap:wrap}
+.admrow.banned{opacity:.55;border-color:var(--no)}
+.adminfo{flex:1;min-width:180px}
+.adminfo small{color:var(--ink2);line-height:1.7}
+.bantag{background:var(--no);color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:800}
+.admact{display:flex;gap:6px}
+.admact .pill{font-size:13px;padding:5px 12px}
+.pill.danger{border-color:var(--no);color:var(--no)}

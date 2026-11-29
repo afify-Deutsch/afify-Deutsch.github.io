@@ -10,5 +10,10 @@ window.LB=(function(){
  function syncNow(xp){var p=player();if(!p)return Promise.resolve(0);return rpc('submit_score',{p_id:p.id,p_secret:p.secret,p_xp:xp}).catch(function(){return 0})}
  function register(nick){return rpc('register_player',{p_nickname:nick}).then(function(rows){var p={id:rows[0].id,secret:rows[0].secret,nickname:nick};localStorage.setItem('lbPlayer',JSON.stringify(p));return p})}
  function board(period){return rpc('get_leaderboard',{p_period:period})}
- return{player:player,register:register,sync:sync,syncNow:syncNow,board:board};
+ function adminStatus(){return rpc('admin_status',{})}
+ function adminSetPassword(pw){return rpc('admin_set_password',{p_password:pw})}
+ function adminList(pw){return rpc('admin_list',{p_password:pw})}
+ function adminBan(pw,id,ban){return rpc('admin_ban',{p_password:pw,p_id:id,p_ban:ban})}
+ function adminDelete(pw,id){return rpc('admin_delete',{p_password:pw,p_id:id})}
+ return{player:player,register:register,sync:sync,syncNow:syncNow,board:board,adminStatus:adminStatus,adminSetPassword:adminSetPassword,adminList:adminList,adminBan:adminBan,adminDelete:adminDelete};
 })();

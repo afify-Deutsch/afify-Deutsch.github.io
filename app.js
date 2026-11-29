@@ -123,6 +123,46 @@ if(PAGE==='leaderboard'){
  paintMe();draw();
  root.appendChild(fbCard());return;
 }
+if(PAGE==='admin'){
+ document.title='إدارة اللوحة | Deutsch mit Ahmed';
+ addHead('🛠️ إدارة لوحة المتصدرين','راقب المسجلين ونقاطهم، واحظر أو امسح أي حد بيتلاعب. الصفحة دي خاصة بيك انت بس.',['إدارة','حظر','مراقبة']);
+ var pass=sessionStorage.getItem('lbAdminPass')||'';
+ var state={rows:[]},panel=null;
+ var gc=card('الدخول','🔑 كلمة سر الإدارة','c-quiz');
+ var gr=el('div','nickrow');var gi=el('input');gi.type='password';gi.placeholder='كلمة السر';gi.setAttribute('dir','ltr');
+ var gb=el('button','btn','دخول');gb.type='button';
+ gr.appendChild(gi);gr.appendChild(gb);gc.appendChild(gr);
+ var gres=el('div');gc.appendChild(gres);
+ function fmtDate(s){try{var d=new Date(s);return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return s}}
+ function drawPanel(){
+  if(!panel){panel=card('اللاعبين','👥 كل المسجلين','c-reg');
+   var tools=el('div','chips fl');var rb=el('button','chip fchip','🔄 تحديث');rb.type='button';rb.onclick=function(){load()};tools.appendChild(rb);panel.appendChild(tools);
+   panel._list=el('div');panel.appendChild(panel._list)}
+  panel._list.innerHTML='';
+  var rows=state.rows;
+  panel._list.appendChild(el('p','note',rows.length?'عدد المسجلين: '+rows.length:'لسه مفيش حد مسجل. أول ما الطلاب يسجلوا هيظهروا هنا.'));
+  rows.forEach(function(r){
+   var row=el('div','admrow'+(r.banned?' banned':''));
+   row.appendChild(el('div','adminfo','<b>'+esc(r.nickname)+'</b> '+(r.banned?'<span class="bantag">محظور</span>':'')+'<br><small>⚡ '+r.xp+' · الأسبوع: '+r.week_xp+'<br>سجل: '+fmtDate(r.created_at)+' · آخر نشاط: '+fmtDate(r.updated_at)+'</small>'));
+   var acts=el('div','admact');
+   var bb=el('button','pill',r.banned?'فك الحظر':'⛔ حظر');bb.type='button';
+   bb.onclick=function(){bb.disabled=true;LB.adminBan(pass,r.id,!r.banned).then(load).catch(function(m){bb.disabled=false;gres2(m)})};
+   var db=el('button','pill danger','🗑️ مسح');db.type='button';
+   db.onclick=function(){if(!confirm('تمسح "'+r.nickname+'" نهائيًا؟ اسمه هيتحرر ويقدر حد يسجل بيه تاني.'))return;db.disabled=true;LB.adminDelete(pass,r.id).then(load).catch(function(m){db.disabled=false;gres2(m)})};
+   acts.appendChild(bb);acts.appendChild(db);row.appendChild(acts);
+   panel._list.appendChild(row)});
+ }
+ function gres2(m){var p2=el('p','bad-t',m==='auth'?'انتهت الجلسة أو كلمة السر اتغيرت. سجل دخول تاني.':'حصلت مشكلة في الاتصال. جرب تاني.');panel?panel._list.prepend(p2):gres.appendChild(p2)}
+ function load(){return LB.adminList(pass).then(function(rows){state.rows=rows;gc.style.display='none';drawPanel()}).catch(function(m){gc.style.display='';if(m==='auth'){sessionStorage.removeItem('lbAdminPass');pass='';gres.innerHTML='';gres.appendChild(el('p','bad-t','كلمة السر غلط. جرب تاني.'))}})}
+ gb.onclick=function(){var v=gi.value;gres.innerHTML='';if(!v)return;gb.disabled=true;var lbl=gb.textContent;gb.textContent='ثواني...';
+  LB.adminStatus().then(function(isSet){return (isSet?Promise.resolve(true):LB.adminSetPassword(v))})
+  .then(function(){pass=v;sessionStorage.setItem('lbAdminPass',v);return load()})
+  .catch(function(m){gres.appendChild(el('p','bad-t',m==='weak'?'كلمة السر لازم تكون ٨ حروف على الأقل.':m==='auth'?'كلمة السر غلط. جرب تاني.':'حصلت مشكلة في الاتصال. جرب تاني.'))})
+  .then(function(){gb.disabled=false;gb.textContent=lbl})};
+ LB.adminStatus().then(function(isSet){if(!isSet){gc.querySelector('h2').innerHTML='🔑 اضبط كلمة سر الإدارة';gb.textContent='اضبط وادخل';gres.appendChild(el('p','note','دي أول مرة تفتح الصفحة: اكتب كلمة السر اللي عايزها للإدارة (٨ حروف على الأقل) وهتتظبط.'))}});
+ if(pass)load();
+ root.appendChild(fbCard());return;
+}
 if(PAGE==='feedback'){
  document.title='اقتراح أو مشكلة | Deutsch mit Ahmed';
  addHead('💡 اقتراح أو مشكلة','الموقع بيتطور باقتراحاتكم أول بأول. لو لقيت غلطة أو عندك فكرة تمرين جديد، ابعتهالنا من هنا.',['اقتراح','غلطة','فكرة تمرين']);
