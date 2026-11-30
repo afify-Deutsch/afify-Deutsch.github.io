@@ -2,7 +2,7 @@
 var PAGE=document.body.getAttribute('data-page')||'chapter',C=window.CHAPTER,root=document.getElementById('app');
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function de(s){return '<span class="de">'+esc(s)+'</span>'}
+function de(s){return '<span class="de">'+esc(s).replace(/-/g,'-\u2060')+'</span>'}
 function card(label,title,k,id){var c=el('section','card '+(k||''));if(id)c.id=id;c.appendChild(el('p','label',label));c.appendChild(el('h2','',title));root.appendChild(c);return c}
 var th=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',th);
 // XP: total + one-time award log (xpDone). Per-item keys so a shared leaderboard can sync later.
@@ -12,6 +12,8 @@ var XP=(function(){
  function save(){localStorage.setItem('xp',String(total));localStorage.setItem('xpDone',JSON.stringify(done))}
  return{get:function(){return total},
   keys:function(){return Object.keys(done)},
+  tag:function(key){return done[key]||0},
+  setTag:function(key,v){if(v)done[key]=v;else delete done[key];save()},
   once:function(key,n){if(done[key])return false;done[key]=Date.now();total+=n;save();return true}};
 })();
 var UNLOCK={1:0,2:150,3:300,4:450,5:600,6:750};
@@ -35,24 +37,53 @@ if(window.speechSynthesis){pick();speechSynthesis.onvoiceschanged=pick}
 function speak(t,r){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\+.*$/,''));u.lang='de-DE';if(voice)u.voice=voice;u.rate=r||1;speechSynthesis.speak(u)}
 var EM={'Gefühl':'💭','nervös':'😬','aufgeregt':'🤩','stolz':'🦁','traurig':'😢','genervt':'😤','gestresst':'🥵','Hochzeit':'💒','Führerschein':'🚗','bestehen':'✅','gratulieren':'🎉','freuen':'😄','Glückwunschkarte':'💌','Geburt':'👶'};
 function mix(q){var idx=q.options.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}return {q:q.q,why:q.why,options:idx.map(function(i){return q.options[i]}),correct:idx.indexOf(q.correct)}}
-function norm(w){if(Array.isArray(w))return {de:w[0],ar:w[1],e:w[2]};return w}
+function norm(w){if(Array.isArray(w))return {de:w[0],ar:w[1],e:w[2],ex:w[3]||null};return w}
+// word tracking: 1 = known, 2 = needs review (kept in the XP key log, so a recovery code brings it back)
+function wtKey(ch,de){return 'wt~'+ch+'|'+de}
+function wtGet(ch,de){return XP.tag(wtKey(ch,de))}
+function wtSet(ch,de,v){XP.setTag(wtKey(ch,de),v);if(window.LB)LB.sync(XP.get(),XP.keys());return v}
+function exBlock(w,noAr){if(!w.ex)return null;var b=el('div','wex');
+ b.appendChild(el('div','wd',esc(w.ex[0])));
+ if(!noAr&&w.ex[1])b.appendChild(el('div','wa',esc(w.ex[1])));
+ return b}
+function spBtn(txt,title,fn,cls){var b=el('button','sp'+(cls||''),txt);b.type='button';b.title=title;
+ b.onclick=function(ev){if(ev)ev.stopPropagation();fn()};return b}
+function trackBar(w,ch,redraw,parent){var bar=parent||el('div','wtrk'),kn,rv;
+ function paint(){var v=wtGet(ch,w.de);kn.className='tk kn'+(v===1?' on':'');rv.className='tk rv'+(v===2?' on':'');}
+ kn=el('button','tk kn','✅ عرفتها');kn.type='button';
+ kn.onclick=function(ev){if(ev)ev.stopPropagation();wtSet(ch,w.de,wtGet(ch,w.de)===1?0:1);paint();if(redraw)redraw()};
+ rv=el('button','tk rv','🟡 محتاجة مراجعة');rv.type='button';
+ rv.onclick=function(ev){if(ev)ev.stopPropagation();wtSet(ch,w.de,wtGet(ch,w.de)===2?0:2);paint();if(redraw)redraw()};
+ bar.appendChild(kn);bar.appendChild(rv);paint();return bar}
 function emoji(w){if(w.e)return w.e;for(var k in EM){if(w.de.indexOf(k)>-1)return EM[k]}return '✨'}
 function gcls(s){var m=/^(der|die|das)\b/i.exec(s);return m?' g-'+m[1].toLowerCase():' g-none'}
 function gtag(s){var m=/^(der|die|das)\b/i.exec(s);return m?'<i class="tag t-'+m[1].toLowerCase()+'">'+m[1].toLowerCase()+'</i>':''}
 function plain(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss')}
 function fold(s){return String(s).toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim()}
-function wordRow(w,chTag){var r=el('div','wr'+gcls(w.de));r.appendChild(el('span','em',emoji(w)));
- var m=el('div','wm');m.appendChild(el('div','',gtag(w.de)+de(w.de)));m.appendChild(el('div','ar',esc(w.ar)+(chTag?' <small class="chtag">'+chTag+'</small>':'')));r.appendChild(m);
- var b1=el('button','sp','🔊');b1.type='button';b1.title='نطق';b1.onclick=function(){speak(w.de,1)};
- var b2=el('button','sp slow','🐢');b2.type='button';b2.title='بطيء';b2.onclick=function(){speak(w.de,.6)};
- r.appendChild(b1);r.appendChild(b2);return r}
+function wordRow(w,chTag,track){
+ var r=el('div','wcard'+gcls(w.de));
+ var top=el('div','wtop');
+ top.appendChild(el('span','em',emoji(w)));
+ var m=el('div','wm');
+ m.appendChild(el('div','wline',gtag(w.de)+de(w.de)));
+ m.appendChild(el('div','ar',esc(w.ar)+(chTag?' <small class="chtag">'+chTag+'</small>':'')));
+ top.appendChild(m);
+ r.appendChild(top);
+ var ex=exBlock(w);if(ex)r.appendChild(ex);
+ var bar=el('div','wctl');
+ bar.appendChild(spBtn('🔊','نطق عادي',function(){speak(w.de,1)}));
+ bar.appendChild(spBtn('🐢','نطق بطيء',function(){speak(w.de,.6)},' slow'));
+ bar.appendChild(spBtn('🔁','إعادة',function(){speak(w.ex?w.ex[0]:w.de,w.ex?0.85:1)},' rep'));
+ r.appendChild(bar);
+ if(track)r.appendChild(trackBar(w,w.ch||C.id));
+ return r}
 function searchBox(ph){var w=el('div','search');var i=el('input');i.type='search';i.placeholder=ph;i.setAttribute('dir','auto');w.appendChild(el('span','mag','🔎'));w.appendChild(i);return {wrap:w,input:i}}
 function dictList(parent,items,chips){
  var sb=searchBox('دوّر بالألماني أو بالعربي...');parent.appendChild(sb.wrap);var sel=0,listEl=el('div','wlist'),cnt=el('p','note');
  if(chips){var cr=el('div','chips fl');chips.forEach(function(c,k){var b=el('button','chip fchip'+(k===0?' on':''),c.label);b.type='button';b.onclick=function(){sel=c.n;[].forEach.call(cr.children,function(x){x.className='chip fchip'});b.className='chip fchip on';draw()};cr.appendChild(b)});parent.appendChild(cr)}
  parent.appendChild(cnt);parent.appendChild(listEl);
  function draw(){var q=plain(sb.input.value.trim());listEl.innerHTML='';var n=0;
-  items.forEach(function(w){if(sel&&w.ch!==sel)return;if(q&&plain(w.de).indexOf(q)<0&&w.ar.indexOf(sb.input.value.trim())<0)return;n++;if(n<=300)listEl.appendChild(wordRow(w,chips?'فصل '+w.ch:''))});
+  items.forEach(function(w){if(sel&&w.ch!==sel)return;if(q&&plain(w.de).indexOf(q)<0&&w.ar.indexOf(sb.input.value.trim())<0)return;n++;if(n<=300)listEl.appendChild(wordRow(w,chips?'فصل '+w.ch:'',true))});
   cnt.textContent=n+' كلمة';if(!n)listEl.appendChild(el('p','note','مفيش نتيجة. جرب كلمة تانية.'))}
  sb.input.oninput=draw;draw()}
 function addHead(title,intro,chipsArr){root.appendChild(el('div','hero-box','<h1>'+esc(title)+'</h1><p>'+esc(intro)+'</p><div class="chips">'+chipsArr.map(function(x){return '<span class="chip">'+x+'</span>'}).join('')+'</div>'))}
@@ -65,6 +96,7 @@ if(PAGE==='index'){
  else root.appendChild(el('p','note','كل الفصول اتفتحت ليك. كمّل تدريبات واجمع XP! 🏆'));
  root.appendChild(el('p','note','مسحت بيانات المتصفح أو دخلت من جهاز تاني؟ <a href="leaderboard.html#restore">استرجع نقاطك بكود الاسترجاع</a>.'));
  var dl=el('a','btn dictbtn','🔎 القاموس: دوّر على أي كلمة وسمع نطقها');dl.href='woerterbuch.html';root.appendChild(dl);
+var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتاجة مراجعة');rvl.href='review.html';root.appendChild(rvl);
  root.appendChild(fbCard());
  var lv=card('المستوى','<span class="badge">A2.1</span> الفصول من ١ لـ ٦','c-lv');
  var cols=['#3b82f6','#ec4899','#14b8a6','#f59e0b','#8b5cf6','#22c55e'];
@@ -215,8 +247,58 @@ if(PAGE==='feedback'){
  var g=el('a','btn','فتح issue جديد');g.href='https://github.com/afify-Deutsch/afify-Deutsch.github.io/issues/new';g.target='_blank';g.rel='noopener';c2.appendChild(g);
  return;
 }
+if(PAGE==='review'){
+ document.title='مراجعة الكلمات | Deutsch mit Ahmed';
+ addHead('🔁 مراجعة الكلمات','الكلمات اللي علّمت عليها إنها محتاجة مراجعة بتتجمع هنا. شوف الكلمة والجملة، افتكر المعنى، وبعدين علّم عليها. اللي تعرفه بيخرج من القائمة.',['✅ عرفتها','🟡 محتاجة مراجعة','⚡ +2 XP']);
+ var all=[];
+ Object.keys(window.ALL).sort().forEach(function(k){window.ALL[k].words.forEach(function(w){w=norm(w);w.ch=+k;all.push(w)})});
+ var rc2=card('قائمة المراجعة','📋 الكلمات اللي محتاجة مراجعة','c-review','review');
+ var stats=el('p','note');rc2.appendChild(stats);
+ var rbox=el('div');rc2.appendChild(rbox);
+ function drawRev(){
+  rbox.innerHTML='';
+  var rev=all.filter(function(w){return wtGet(w.ch,w.de)===2});
+  var known=all.filter(function(w){return wtGet(w.ch,w.de)===1});
+  stats.innerHTML='محتاجة مراجعة: <b>'+rev.length+'</b> كلمة · عرفتها: <b>'+known.length+'</b> كلمة · كل كلمات الفصول: '+all.length;
+  if(!rev.length){
+   rbox.appendChild(el('p','good','مفيش كلمات محتاجة مراجعة دلوقتي 🎉'));
+   rbox.appendChild(el('p','note','افتح أي فصل ودوس 🟡 محتاجة مراجعة تحت الكلمة اللي مش ثابتة معاك، وهتلاقيها هنا.'));return}
+  rev.forEach(function(w){rbox.appendChild(revCard(w,drawRev))});
+ }
+ function revCard(w,redraw){
+  var cd=el('div','wcard'+gcls(w.de)+' rvc');
+  var top=el('div','wtop');
+  top.appendChild(el('span','em',emoji(w)));
+  var m=el('div','wm');
+  m.appendChild(el('div','',gtag(w.de)+de(w.de)+' <small class="chtag">فصل '+w.ch+'</small>'));
+  var arLine=el('div','ar','— — —');m.appendChild(arLine);
+  top.appendChild(m);
+  cd.appendChild(top);
+  var ex=exBlock(w,true);if(ex)cd.appendChild(ex);
+  var show=el('button','rvreveal','👁️ اعرض المعنى والترجمة');show.type='button';
+  show.onclick=function(){arLine.textContent=w.ar;
+   if(w.ex&&w.ex[1]&&ex)ex.appendChild(el('div','wa',esc(w.ex[1])));
+   show.style.display='none'};
+  cd.appendChild(show);
+  var bar=el('div','wctl');
+  bar.appendChild(spBtn('🔊','نطق عادي',function(){speak(w.de,1)}));
+  bar.appendChild(spBtn('🐢','نطق بطيء',function(){speak(w.de,.6)},' slow'));
+  bar.appendChild(spBtn('🔁','إعادة الجملة',function(){speak(w.ex?w.ex[0]:w.de,w.ex?0.85:1)},' rep'));
+  cd.appendChild(bar);
+  var tbar=el('div','wtrk');
+  var kn=el('button','tk kn','✅ عرفتها');kn.type='button';
+  kn.onclick=function(){wtSet(w.ch,w.de,1);xp(2,'rv'+w.ch+'|'+w.de);redraw()};
+  var rv=el('button','tk rv','🟡 سيبها للمراجعة');rv.type='button';
+  rv.onclick=function(){wtSet(w.ch,w.de,2);redraw()};
+  tbar.appendChild(kn);tbar.appendChild(rv);cd.appendChild(tbar);
+  return cd;
+ }
+ drawRev();
+ root.appendChild(el('p','note','التعليمات بتتحفظ على جهازك، وبتترجع معاك لو استرجعت بكود الاسترجاع.'));
+ root.appendChild(fbCard());return;
+}
 C.words=C.words.map(norm);
-var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1><p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+de(C.de)+'</span></div>');
+var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
 root.appendChild(hb);
 if(C.hero){var img=el('img','hero');img.src=C.hero;img.alt='رسم توضيحي';root.appendChild(img)}
 document.title=C.title+' | Deutsch mit Ahmed';
@@ -231,14 +313,36 @@ function topicsOf(){if(!C.topics)return [{t:null,words:C.words}];
   if(ws.length)out.push({t:tp.t,words:ws})});
  var rest=[];C.words.forEach(function(w,i){if(!used[i])rest.push(w)});
  if(rest.length)out.push({t:'كلمات متفرقة ✨',words:rest});return out}
-var c=card('كلمات الفصل','كروت الكلمات مقسمة حسب الموضوع زي الكتاب','c-words','words');
-topicsOf().forEach(function(tp){
- if(tp.t)c.appendChild(el('h3','sec-h',esc(tp.t)));
- var g=el('div','cards');
- tp.words.forEach(function(w){var b=el('button','fc'+gcls(w.de));b.type='button';b.innerHTML=front(w);var on=false;
-  b.onclick=function(){on=!on;if(on)speak(w.de,1);b.className='fc'+gcls(w.de)+(on?' on':'');b.innerHTML=on?esc(w.ar):front(w)};g.appendChild(b)});
- c.appendChild(g)});
-c.appendChild(el('p','note','دوس على الكارت عشان تشوف المعنى. <i class="tag t-der">der</i> <i class="tag t-die">die</i> <i class="tag t-das">das</i> ألوان الأسماء.'));
+var c=card('كلمات الفصل','كل كلمة ومعاها جملة ألماني وترجمتها، ونطق عادي وبطيء وإعادة','c-words','words');
+var wmode='list',wbody=el('div'),wstats=el('p','note'),mtog=el('div','chips fl');
+[['list','📋 كلمة وجملة'],['cards','🎴 كروت للحفظ']].forEach(function(mm,i){
+ var mb2=el('button','chip fchip'+(i===0?' on':''),mm[1]);mb2.type='button';
+ mb2.onclick=function(){wmode=mm[0];[].forEach.call(mtog.children,function(x){x.className='chip fchip'});mb2.className='chip fchip on';drawWords()};
+ mtog.appendChild(mb2)});
+c.appendChild(mtog);c.appendChild(wstats);c.appendChild(wbody);
+var wrev=el('a','btn revbtn','🔁 راجع الكلمات اللي محتاجة مراجعة');wrev.href='review.html';c.appendChild(wrev);
+function wcount(v){var n=0;C.words.forEach(function(w){if(wtGet(C.id,w.de)===v)n++});return n}
+function drawWords(){
+ wbody.innerHTML='';
+ wstats.innerHTML='علّمت على <b>'+wcount(1)+'</b> كلمة إنك عرفتها، و<b>'+wcount(2)+'</b> محتاجة مراجعة من '+C.words.length+'.';
+ topicsOf().forEach(function(tp){
+  if(tp.t)wbody.appendChild(el('h3','sec-h',esc(tp.t)));
+  if(wmode==='cards'){
+   var g=el('div','cards');
+   tp.words.forEach(function(w){var b2=el('button','fc'+gcls(w.de));b2.type='button';b2.innerHTML=front(w);var on=false;
+    b2.onclick=function(){on=!on;if(on)speak(w.de,1);b2.className='fc'+gcls(w.de)+(on?' on':'');
+     b2.innerHTML=on?('<span class="fcar">'+esc(w.ar)+'</span>'+(w.ex?'<span class="fcex">'+esc(w.ex[0])+'</span><span class="fcar2">'+esc(w.ex[1])+'</span>':'')):front(w)};
+    g.appendChild(b2)});
+   wbody.appendChild(g);
+  }else{
+   var L=el('div');
+   tp.words.forEach(function(w){L.appendChild(wordRow(w,'',true))});
+   wbody.appendChild(L);
+  }
+ });
+}
+drawWords();
+c.appendChild(el('p','note','دوس ✅ عرفتها أو 🟡 محتاجة مراجعة تحت كل كلمة، واللي بتعلّم عليه محتاج مراجعة بيتجمع في <a href="review.html">صفحة المراجعة</a>. <i class="tag t-der">der</i> <i class="tag t-die">die</i> <i class="tag t-das">das</i> ألوان الأسماء.'));
 c=card('القواعد','القواعد المهمة في الفصل','c-gram','gram');
 C.grammar.forEach(function(r){c.appendChild(el('h3','',esc(r.title)+' <small class="de">'+esc(r.sub)+'</small>'));
  c.appendChild(el('p','',esc(r.text)));

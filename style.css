@@ -107,3 +107,34 @@ html[data-theme=light] .codeval{color:#0e7490}
 .note a{color:#38bdf8;font-weight:800}
 html[data-theme=light] .note a{color:#0369a1}
 .prow2 .btn{flex:1;margin-top:0}
+/* v24: example sentences, word tracking, review page */
+.hde{margin:0 0 10px!important;font-size:20px;font-weight:800;color:#fff;direction:ltr;text-align:left;opacity:.95}
+.wcard{border:2px solid var(--line);border-radius:18px;background:var(--card2);padding:12px 14px;margin:10px 0;border-inline-start-width:7px}
+.wcard.g-der{border-inline-start-color:#3b82f6}.wcard.g-die{border-inline-start-color:#ef4444}.wcard.g-das{border-inline-start-color:#22c55e}.wcard.g-none{border-inline-start-color:#fbbf24}
+.wtop{display:flex;align-items:flex-start;gap:10px}
+.wtop .em{font-size:26px;line-height:1.25}
+.wm{flex:1;min-width:0}
+.wm .de{font-weight:800;margin-inline-start:6px}
+.wm .ar{color:#2dd4bf;font-weight:700}
+html[data-theme=light] .wm .ar{color:#0f766e}
+.wline{line-height:1.45}
+.wctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.wctl .sp{width:38px;height:38px;font-size:16px;border-radius:12px;padding:0;flex:none}
+.wctl .tk{flex:1 1 108px}
+.sp.rep{border-color:#a78bfa}
+.wex{margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--bg2);border-inline-start:4px solid #2dd4bf}
+.wex .wd{direction:ltr;text-align:left;font-weight:800;font-size:16px}
+.wex .wa{color:#2dd4bf;font-weight:600;font-size:15px}
+html[data-theme=light] .wex .wa{color:#0f766e}
+.wtrk{display:flex;gap:8px;margin-top:10px}
+.tk{border:1.5px solid var(--line);background:var(--pill);color:var(--ink2);border-radius:99px;padding:7px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.tk.kn.on{border-color:#22c55e;background:rgba(34,197,94,.2);color:#4ade80}
+.tk.rv.on{border-color:#f59e0b;background:rgba(245,158,11,.2);color:#fbbf24}
+html[data-theme=light] .tk.kn.on{color:#15803d}html[data-theme=light] .tk.rv.on{color:#b45309}
+.fc.on{min-height:140px}
+.fc .fcar{font-size:16px;font-weight:800;display:block;line-height:1.4}
+.fc .fcex{font-size:12px;font-weight:700;display:block;margin-top:6px;direction:ltr;line-height:1.4}
+.fc .fcar2{font-size:11px;font-weight:600;display:block;margin-top:3px;opacity:.85;line-height:1.4}
+.revbtn{background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;font-size:16px;margin:0 0 6px}
+.c-review{--c:#8b5cf6;--cbg:rgba(139,92,246,.2)}
+.rvreveal{align-self:flex-start;border:1.5px solid var(--line);background:var(--pill);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-top:10px}
