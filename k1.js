@@ -74,18 +74,16 @@ phrases:[
 ["Und was machst du beruflich?","وإنت بتشتغل إيه؟"],["Ich arbeite als Augenoptiker.","باشتغل أخصائي نظارات."],["Ich bin in Kairo geboren.","أنا اتولدت في القاهرة."],["Ich bin verheiratet / geschieden / ledig.","أنا متجوز / مطلّق / أعزب."],
 ["Kommst du mit?","هتيجي معانا؟"],["Das passt mir gut.","ده مناسب ليّ."],["Kann ich etwas mitbringen?","أجيب حاجة معايا؟"],["Das tut mir leid, ich kann leider nicht.","آسف، للأسف مش هقدر."]
 ].map(function(x){return {de:x[0],ar:x[1]}}),
-quiz:[
-{q:"Ich ___ gestern lange gearbeitet.",options:["habe","bin","war"],correct:0,why:"arbeiten بياخد haben في Perfekt: ich habe gearbeitet."},
-{q:"Er ___ nach Wien gefahren.",options:["hat","ist","war"],correct:1,why:"fahren فعل حركة، فبياخد sein: er ist gefahren."},
-{q:"Letztes Jahr ___ wir in Spanien.",options:["waren","haben","sind"],correct:0,why:"مع sein بنستخدم الماضي البسيط: wir waren."},
-{q:"Gestern ___ ich keine Zeit.",options:["war","hatte","bin"],correct:1,why:"keine Zeit haben ← ich hatte keine Zeit."},
-{q:"كمّل: ___ Hobby ist Tanzen. (هواية ماري)",options:["Maries","Marie","Von Marie"],correct:0,why:"مع الأسماء بنزوّد s: Maries Hobby."},
-{q:"Ich komme nicht, weil ich krank ___.",options:["bin","ich bin","sein"],correct:0,why:"بعد weil الفعل المتصرف في آخر الجملة: ... weil ich krank bin."},
-{q:"Sie bleibt zu Hause, weil sie Überstunden ___.",options:["macht","hat machen","machen sie"],correct:0,why:"الفعل في الآخر: weil sie Überstunden macht."},
-{q:"عايز تقبل دعوة. تقول:",options:["Ja, gern!","Leider nicht.","Das tut mir leid."],correct:0,why:"Ja, gern! = أيوه بكل سرور."},
-{q:"عايز تقترح وقت تاني. تقول:",options:["Wie wäre es mit Sonntag?","Ich habe Grippe.","Alles Gute!"],correct:0,why:"Wie wäre es mit ...? = إيه رأيك في ...؟ (اقتراح)."},
-{q:"معنى das Pferd:",options:["الحصان","الكلب","القطة"],correct:0,why:"das Pferd = الحصان، و reiten = يركب خيل."}
-],
+quiz:[{"q": "Ich ___ gestern lange gearbeitet.", "options": ["habe", "bin", "war"], "correct": 0, "why": "arbeiten بياخد haben في Perfekt: ich habe gearbeitet."},
+{"q": "Er ___ nach Wien gefahren.", "options": ["hat", "ist", "war"], "correct": 1, "why": "fahren فعل حركة، فبياخد sein: er ist gefahren."},
+{"q": "Letztes Jahr ___ wir in Spanien.", "options": ["waren", "haben", "sind"], "correct": 0, "why": "مع sein بنستخدم الماضي البسيط: wir waren."},
+{"q": "Gestern ___ ich keine Zeit.", "options": ["war", "hatte", "bin"], "correct": 1, "why": "keine Zeit haben ← ich hatte keine Zeit."},
+{"q": "___ Hobby ist Tanzen.", "options": ["Maries", "Marie", "Von Marie"], "correct": 0, "why": "مع الأسماء بنزوّد s: Maries Hobby.", "hint": "هواية"},
+{"q": "Ich komme nicht, weil ich krank ___.", "options": ["bin", "ich bin", "sein"], "correct": 0, "why": "بعد weil الفعل المتصرف في آخر الجملة: ... weil ich krank bin."},
+{"q": "Sie bleibt zu Hause, weil sie Überstunden ___.", "options": ["macht", "hat machen", "machen sie"], "correct": 0, "why": "الفعل في الآخر: weil sie Überstunden macht."},
+{"q": "Du willst eine Einladung annehmen. Was sagst du?", "options": ["Ja, gern!", "Leider nicht.", "Das tut mir leid."], "correct": 0, "why": "Ja, gern! = أيوه بكل سرور.", "hint": "أقبل"},
+{"q": "Du willst eine andere Zeit vorschlagen. Was sagst du?", "options": ["Wie wäre es mit Sonntag?", "Ich habe Grippe.", "Alles Gute!"], "correct": 0, "why": "Wie wäre es mit ...? = إيه رأيك في ...؟ (اقتراح).", "hint": "أقترح"},
+{"q": "Was bedeutet „das Pferd“?", "options": ["ein Tier, auf dem man reiten kann", "ein Tier, das miaut", "ein Tier, das bellt"], "correct": 0, "why": "das Pferd = الحصان، و reiten = يركب خيل.", "hint": "حصان"}],
 match:[
 {de:"die Hochzeit",ar:"الفرح"},{de:"der Rentner",ar:"واحد على المعاش"},{de:"mieten",ar:"يستأجر"},{de:"heiraten",ar:"يتجوز"},{de:"absagen",ar:"يعتذر"},{de:"zusagen",ar:"يوافق على دعوة"},{de:"die Grippe",ar:"الأنفلونزا"},{de:"vorschlagen",ar:"يقترح"}
 ],

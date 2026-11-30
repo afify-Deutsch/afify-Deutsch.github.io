@@ -75,18 +75,16 @@ phrases:[
 ["Was hast du nach der Schule gemacht?","عملت إيه بعد المدرسة؟"],["Mein Lieblingsfach war Geschichte.","مادتي المفضلة كانت التاريخ."],["Ich habe eine Lehre gemacht.","عملت تدريب مهني."],["Ich möchte Medizin studieren.","عايز أدرس طب."],
 ["Ich finde das nicht schlecht.","شايف إنه مش وحش."],["Da stimme ich dir zu.","موافقك."],["Das sehe ich anders.","أنا شايف غير كده."],["Ehrlich? Das hätte ich nicht gedacht!","بجد؟ ماكنتش متوقع!"]
 ].map(function(x){return {de:x[0],ar:x[1]}}),
-quiz:[
-{q:"Nach der Schule ___ ich eine Lehre gemacht.",options:["habe","bin","war"],correct:0,why:"machen بياخد haben: ich habe gemacht."},
-{q:"Wir ___ in den Ferien nach Italien gefahren.",options:["sind","haben","waren"],correct:0,why:"fahren فعل حركة، sein: wir sind gefahren."},
-{q:"Gestern ___ ich lange ausgeschlafen.",options:["habe","bin","hat"],correct:0,why:"ausschlafen ← ich habe ausgeschlafen."},
-{q:"Sie hat die Ausbildung ___.",options:["abgeschlossen","geabschlossen","abschließen"],correct:0,why:"ab + ge + schlossen = abgeschlossen."},
-{q:"Ich finde, ___ die Schule wichtig ist.",options:["dass","weil","wenn"],correct:0,why:"dass = إن. بنستخدمها بعد finde/glaube/denke."},
-{q:"عايز تقول إنك مش موافق. تقول:",options:["Das sehe ich anders.","Da stimme ich dir zu.","Alles Gute!"],correct:0,why:"Das sehe ich anders = أنا شايف غير كده."},
-{q:"عايز توافق. تقول:",options:["Da stimme ich dir zu.","Da stimme ich dir nicht zu.","Das tut mir leid."],correct:0,why:"zustimmen = يوافق."},
-{q:"Ich musste viele Hausaufgaben ___.",options:["machen","gemacht","macht"],correct:0,why:"بعد musste الفعل بيرجع مصدر: machen."},
-{q:"معنى das Zeugnis:",options:["شهادة الدرجات","جدول الحصص","مدير المدرسة"],correct:0,why:"das Zeugnis = كشف الدرجات في آخر السنة."},
-{q:"Er sagt, dass er keine Zeit ___.",options:["hat","haben","hatte ich"],correct:0,why:"الفعل المتصرف في الآخر: dass er keine Zeit hat."}
-],
+quiz:[{"q": "Nach der Schule ___ ich eine Lehre gemacht.", "options": ["habe", "bin", "war"], "correct": 0, "why": "machen بياخد haben: ich habe gemacht."},
+{"q": "Wir ___ in den Ferien nach Italien gefahren.", "options": ["sind", "haben", "waren"], "correct": 0, "why": "fahren فعل حركة، sein: wir sind gefahren."},
+{"q": "Gestern ___ ich lange ausgeschlafen.", "options": ["habe", "bin", "hat"], "correct": 0, "why": "ausschlafen ← ich habe ausgeschlafen."},
+{"q": "Sie hat die Ausbildung ___.", "options": ["abgeschlossen", "geabschlossen", "abschließen"], "correct": 0, "why": "ab + ge + schlossen = abgeschlossen."},
+{"q": "Ich finde, ___ die Schule wichtig ist.", "options": ["dass", "weil", "wenn"], "correct": 0, "why": "dass = إن. بنستخدمها بعد finde/glaube/denke."},
+{"q": "Du bist nicht einverstanden. Was sagst du?", "options": ["Das sehe ich anders.", "Da stimme ich dir zu.", "Alles Gute!"], "correct": 0, "why": "Das sehe ich anders = أنا شايف غير كده.", "hint": "معترض"},
+{"q": "Du bist einverstanden. Was sagst du?", "options": ["Da stimme ich dir zu.", "Da stimme ich dir nicht zu.", "Das tut mir leid."], "correct": 0, "why": "zustimmen = يوافق.", "hint": "موافق"},
+{"q": "Ich musste viele Hausaufgaben ___.", "options": ["machen", "gemacht", "macht"], "correct": 0, "why": "بعد musste الفعل بيرجع مصدر: machen."},
+{"q": "Was bedeutet „das Zeugnis“?", "options": ["ein Papier mit den Noten aus der Schule", "ein Plan mit den Schulstunden", "der Chef der Schule"], "correct": 0, "why": "das Zeugnis = كشف الدرجات في آخر السنة.", "hint": "شهادة"},
+{"q": "Er sagt, dass er keine Zeit ___.", "options": ["hat", "haben", "hatte ich"], "correct": 0, "why": "الفعل المتصرف في الآخر: dass er keine Zeit hat."}],
 match:[
 {de:"das Abitur",ar:"الثانوية العامة"},{de:"streng",ar:"صارم"},{de:"die Ferien",ar:"الإجازة"},{de:"der Stundenplan",ar:"جدول الحصص"},{de:"zustimmen",ar:"يوافق"},{de:"ablehnen",ar:"يرفض"},{de:"die Meinung",ar:"الرأي"},{de:"die Klassenfahrt",ar:"رحلة مدرسية"}
 ],

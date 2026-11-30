@@ -79,18 +79,16 @@ phrases:[
 ["Ich bin den ganzen Tag online.","أنا أونلاين طول اليوم."],["Ich chatte jeden Abend mit Freunden.","بدردش كل مساء مع صحابي."],["Hast du den Link gesehen?","شفت اللينك؟"],["Ich leite dir die Mail weiter.","هحوّلك الإيميل."],
 ["Das ist mir peinlich.","ده محرج بالنسبة لي."],["Meine Meinung ist, dass ...","رأيي إن ..."],["Ich bleibe lieber in Kontakt per Telefon.","أفضّل أبقى على تواصل بالتليفون."],["Die Handlung ist spannend.","أحداث القصة مشوّقة."]
 ].map(function(x){return {de:x[0],ar:x[1]}}),
-quiz:[
-{q:"Ein Laptop ist ___ als ein Tablet.",options:["schwerer","schwer","am schwersten"],correct:0,why:"للمقارنة: صفة + er + als."},
-{q:"Das Smartphone ist ___ wichtig.",options:["am wichtigsten","wichtiger","wichtigste"],correct:0,why:"التفضيل: am + صفة + sten."},
-{q:"Ich spiele ___ Fußball. (أحب أكتر حاجة)",options:["am liebsten","lieber","gern"],correct:0,why:"gern ← lieber ← am liebsten."},
-{q:"Das Tablet ist nicht so schwer ___ der Laptop.",options:["wie","als","dass"],correct:0,why:"مع so ... wie للتساوي، ومع er بنقول als."},
-{q:"Mein Bruder ist ___ als ich. (كبير)",options:["größer","großer","groß"],correct:0,why:"groß ← größer (بيتحول a/o/u لـ ä/ö/ü)."},
-{q:"Das ist ___ Film. (أحسن)",options:["der beste","der gut","der bessere"],correct:0,why:"gut ← besser ← am besten / der beste."},
-{q:"معنى herunterladen:",options:["ينزّل ملف","يمسح","يبعت"],correct:0,why:"herunterladen = ينزّل (download)."},
-{q:"معنى peinlich:",options:["محرج","مضحك","مشوّق"],correct:0,why:"peinlich = محرج."},
-{q:"Ich glaube, dass er viel ___.",options:["postet","posten","er postet"],correct:0,why:"بعد dass الفعل في الآخر: dass er viel postet."},
-{q:"فيلم بيضحّك اسمه:",options:["Komödie","Thriller","Krimi"],correct:0,why:"die Komödie = كوميدي."}
-],
+quiz:[{"q": "Ein Laptop ist ___ als ein Tablet.", "options": ["schwerer", "schwer", "am schwersten"], "correct": 0, "why": "للمقارنة: صفة + er + als."},
+{"q": "Das Smartphone ist ___ wichtig.", "options": ["am wichtigsten", "wichtiger", "wichtigste"], "correct": 0, "why": "التفضيل: am + صفة + sten."},
+{"q": "Ich spiele ___ Fußball.", "options": ["am liebsten", "lieber", "gern"], "correct": 0, "why": "gern ← lieber ← am liebsten.", "hint": "أكتر"},
+{"q": "Das Tablet ist nicht so schwer ___ der Laptop.", "options": ["wie", "als", "dass"], "correct": 0, "why": "مع so ... wie للتساوي، ومع er بنقول als."},
+{"q": "Mein Bruder ist ___ als ich.", "options": ["größer", "großer", "groß"], "correct": 0, "why": "groß ← größer (بيتحول a/o/u لـ ä/ö/ü).", "hint": "كبير"},
+{"q": "Das ist ___ Film.", "options": ["der beste", "der gut", "der bessere"], "correct": 0, "why": "gut ← besser ← am besten / der beste.", "hint": "أحسن"},
+{"q": "Was bedeutet „herunterladen“?", "options": ["eine Datei aus dem Internet auf den Computer holen", "eine Datei löschen", "eine Nachricht schicken"], "correct": 0, "why": "herunterladen = ينزّل (download).", "hint": "ينزّل"},
+{"q": "Was bedeutet „peinlich“?", "options": ["es ist mir unangenehm", "es ist sehr lustig", "es ist langweilig"], "correct": 0, "why": "peinlich = محرج.", "hint": "محرج"},
+{"q": "Ich glaube, dass er viel ___.", "options": ["postet", "posten", "er postet"], "correct": 0, "why": "بعد dass الفعل في الآخر: dass er viel postet."},
+{"q": "Ein Film, der lustig ist, heißt:", "options": ["Komödie", "Thriller", "Krimi"], "correct": 0, "why": "die Komödie = كوميدي.", "hint": "مضحّك"}],
 match:[
 {de:"die Tastatur",ar:"الكيبورد"},{de:"der Bildschirm",ar:"الشاشة"},{de:"löschen",ar:"يمسح"},{de:"posten",ar:"ينشر بوست"},{de:"teilen",ar:"يشارك"},{de:"die Umfrage",ar:"استبيان"},{de:"lachen",ar:"يضحك"},{de:"weinen",ar:"يعيّط"}
 ],
