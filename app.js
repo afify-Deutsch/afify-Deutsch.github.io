@@ -303,7 +303,7 @@ root.appendChild(hb);
 if(C.hero){var img=el('img','hero');img.src=C.hero;img.alt='رسم توضيحي';root.appendChild(img)}
 document.title=C.title+' | Deutsch mit Ahmed';
 var toc=el('div','toc');
-[['#words','📇 الكلمات'],['#gram','📐 القواعد'],['#phr','💬 جمل'],['#quiz','١ اختبار'],['#match','٢ توصيل'],['#pics','٣ صور'],['#listen','🎧 سماع'],['#write','٤ كتابة'],['#dict','🔎 قاموس']].forEach(function(x){var a=el('a','',x[1]);a.href=x[0];toc.appendChild(a)});
+[['#words','📇 الكلمات'],['#gram','📐 القواعد'],['#phr','💬 جمل'],['#quiz','١ اختبار'],['#match','٢ توصيل'],['#pics','٣ صور'],['#listen','🎧 Hören'],['#write','٤ كتابة'],['#dict','🔎 قاموس']].forEach(function(x){var a=el('a','',x[1]);a.href=x[0];toc.appendChild(a)});
 root.appendChild(toc);
 function front(w){return gtag(w.de)+'<span class="em">'+emoji(w)+'</span>'+de(w.de)}
 function topicsOf(){if(!C.topics)return [{t:null,words:C.words}];
@@ -419,15 +419,15 @@ if(C.pics&&C.pics.length){
   row.appendChild(inp);row.appendChild(ok);item.appendChild(row);item.appendChild(res);
   pg.appendChild(item)})}
 if(C.listening&&C.listening.length){
- c=card('سماع','🎧 تمارين السماع','c-listen','listen');
- c.appendChild(el('p','note','اسمع الجملة أو الحوار (▶ عادي أو 🐢 بطيء) وبعدين جاوب. النص بيظهر بعد ما تجاوب.'));
+ c=card('Hören','🎧 Hörübungen','c-listen','listen');
+ c.appendChild(el('p','note','Hör zu (▶ normal oder 🐢 langsam) und antworte. Der Text erscheint nach deiner Antwort.'));
  C.listening.forEach(function(L,li){
-  var box=el('div','lbox');box.appendChild(el('h3','','🎧 مقطع '+(li+1)+(L.title?' · '+esc(L.title):'')));
+  var box=el('div','lbox');box.dir='ltr';box.appendChild(el('h3','','🎧 Übung '+(li+1)+(L.title?' · '+esc(L.title):'')));
   var au=new Audio();au.preload='none';au.src=L.id+'.mp3';var fail=false;au.onerror=function(){fail=true};
   function sp(r){speak(L.text.replace(/^[AB]:\s*/mg,''),r)}
   function play(r){if(fail){sp(r);return}try{au.playbackRate=r;au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){fail=true;sp(r)})}catch(e){fail=true;sp(r)}}
-  var pr=el('div','prow');var p1=el('button','btn play','▶ اسمع');p1.type='button';p1.onclick=function(){play(1)};var p2=el('button','btn play slowb','🐢 بطيء');p2.type='button';p2.onclick=function(){play(.7)};pr.appendChild(p1);pr.appendChild(p2);box.appendChild(pr);
-  var tr=el('div','tr de');tr.style.display='none';tr.textContent=L.text;var answered=0;var tt=el('button','pill','📄 اعرض النص');tt.type='button';tt.style.display='none';tt.onclick=function(){tr.style.display='block';tt.style.display='none'};
+  var pr=el('div','prow');var p1=el('button','btn play','▶ Hören');p1.type='button';p1.onclick=function(){play(1)};var p2=el('button','btn play slowb','🐢 Langsam');p2.type='button';p2.onclick=function(){play(.7)};pr.appendChild(p1);pr.appendChild(p2);box.appendChild(pr);
+  var tr=el('div','tr de');tr.style.display='none';tr.textContent=L.text;var answered=0;var tt=el('button','pill','📄 Text zeigen');tt.type='button';tt.style.display='none';tt.onclick=function(){tr.style.display='block';tt.style.display='none'};
   L.qs.forEach(function(q0,qi2){var q=mix(q0);var qd=el('div','lq');qd.appendChild(el('p','q','<span dir="auto">'+esc(q.q)+'</span>'));var ob=el('div','opts'),done=false;
    q.options.forEach(function(o,k){var b=el('button','opt');b.type='button';b.setAttribute('dir','auto');b.textContent=o;b.onclick=function(){if(done)return;done=true;var ok=k===q.correct;if(ok)xp(10,'l'+L.id+':'+qi2);
     [].forEach.call(ob.children,function(x,j){x.className='opt'+(j===q.correct?' ok':j===k?' no':' dim')});answered++;if(answered===L.qs.length){tr.style.display='block';tt.style.display='none'}};ob.appendChild(b)});
