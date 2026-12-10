@@ -142,3 +142,29 @@ html[data-theme=light] .tk.kn.on{color:#15803d}html[data-theme=light] .tk.rv.on{
 .hintbtn{width:34px;height:34px;border-radius:99px;border:1.5px solid rgba(251,191,36,.55);background:rgba(251,191,36,.14);color:#fbbf24;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .hintbtn:hover{opacity:1;border-color:var(--c)}
 .hintw{font-size:15px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,.12);border:1px dashed rgba(251,191,36,.5);border-radius:10px;padding:3px 10px;direction:rtl}
+
+.gtwrap{margin:12px 0 8px;padding:10px 10px 6px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gttitle{margin:0 0 8px;font-weight:800;color:var(--c);font-size:15px}
+table.gt{border-collapse:collapse;width:100%;min-width:540px;font-size:14px}
+table.gt th,table.gt td{border:1px solid var(--line);padding:7px 8px;text-align:center;vertical-align:middle}
+table.gt th{background:var(--card);color:var(--ink);font-weight:800;font-size:13px;line-height:1.4}
+table.gt td{color:var(--ink);line-height:1.5}
+table.gt td.gfirst{text-align:right;font-weight:700;white-space:nowrap;background:var(--card);font-size:13px}
+table.gt td span{direction:ltr;unicode-bidi:isolate;display:inline-block}
+table.gt td.gfirst span{direction:rtl}
+table.gt b{color:#fbbf24}
+html[data-theme=light] table.gt b{color:#b45309}
+
+@media(max-width:560px){
+ table.gt{min-width:0;font-size:11px;table-layout:fixed;width:100%}
+ table.gt th,table.gt td{padding:4px 3px}
+ table.gt th{font-size:10.5px}
+ table.gt td.gfirst{white-space:normal;font-size:10.5px;line-height:1.3}
+ table.gt th:first-child,table.gt td.gfirst{width:74px}
+ table.gt td span{display:block;overflow-wrap:break-word}
+ #gram .gtwrap:first-of-type table.gt{font-size:9.5px}
+ #gram .gtwrap:first-of-type table.gt th,#gram .gtwrap:first-of-type table.gt td{padding:3px 2px}
+ #gram .gtwrap:first-of-type table.gt th:first-child,#gram .gtwrap:first-of-type table.gt td.gfirst{width:60px;font-size:9.5px;white-space:nowrap}
+ .gtwrap{padding:8px 6px 4px}
+ .gttitle{font-size:13px}
+}
