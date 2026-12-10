@@ -297,6 +297,15 @@ if(PAGE==='review'){
  root.appendChild(el('p','note','التعليمات بتتحفظ على جهازك، وبتترجع معاك لو استرجعت بكود الاسترجاع.'));
  root.appendChild(fbCard());return;
 }
+function gtTable(t){var w=el('div','gtwrap');
+ if(t.title)w.appendChild(el('p','gttitle',esc(t.title)));
+ var tb=el('table','gt'),hr=el('tr');
+ (t.head||[]).forEach(function(h){hr.appendChild(el('th','',esc(h)))});tb.appendChild(hr);
+ (t.rows||[]).forEach(function(r){var tr=el('tr');
+  r.forEach(function(cell,k){var td=el('td',k===0?'gfirst':'','');
+   td.innerHTML='<span dir="auto">'+esc(cell).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'</span>';tr.appendChild(td)});
+  tb.appendChild(tr)});
+ w.appendChild(tb);return w}
 C.words=C.words.map(norm);
 var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
 root.appendChild(hb);
@@ -346,6 +355,7 @@ c.appendChild(el('p','note','دوس ✅ عرفتها أو 🟡 محتاجة مر
 c=card('القواعد','القواعد المهمة في الفصل','c-gram','gram');
 C.grammar.forEach(function(r){c.appendChild(el('h3','',esc(r.title)+' <small class="de">'+esc(r.sub)+'</small>'));
  c.appendChild(el('p','',esc(r.text)));
+ if(r.tables){r.tables.forEach(function(t){c.appendChild(gtTable(t))})}
  r.examples.forEach(function(x){c.appendChild(el('div','ex','<b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'))})});
 c=card('جمل جاهزة','قولها زي الألمان','c-phr','phr');
 C.phrases.forEach(function(x){c.appendChild(el('div','ex','<b>'+esc(x.de)+'</b><span>'+esc(x.ar)+'</span>'))});
@@ -353,7 +363,7 @@ c=card('تدريب ١','اختبار سريع: '+C.quiz.length+' أسئلة','c-
 var qb=el('div');c.appendChild(qb);
 function quiz(i,score){
  qb.innerHTML='';
- if(i>=C.quiz.length){var m=score>=8?'ممتاز! مستواك تمام للفصل ده. 🏆':score>=5?'كويس! راجع الكروت وجرب تاني. 👍':'لا بأس، راجع الكروت والقواعد وجرب من جديد. 💪';
+ if(i>=C.quiz.length){var m=score>=Math.ceil(C.quiz.length*0.8)?'ممتاز! مستواك تمام للفصل ده. 🏆':score>=Math.ceil(C.quiz.length*0.5)?'كويس! راجع الكروت وجرب تاني. 👍':'لا بأس، راجع الكروت والقواعد وجرب من جديد. 💪';
   qb.appendChild(el('p','good','جبت '+score+' من '+C.quiz.length));qb.appendChild(el('p','',m));
   var r=el('button','btn','إعادة الاختبار');r.onclick=function(){quiz(0,0)};qb.appendChild(r);return}
  var q=mix(C.quiz[i]),qi=i;qb.appendChild(el('p','prog','سؤال '+(i+1)+' من '+C.quiz.length));
