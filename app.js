@@ -358,7 +358,17 @@ C.grammar.forEach(function(r){c.appendChild(el('h3','',esc(r.title)+' <small cla
  if(r.tables){r.tables.forEach(function(t){c.appendChild(gtTable(t))})}
  r.examples.forEach(function(x){c.appendChild(el('div','ex','<b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'))})});
 c=card('جمل جاهزة','قولها زي الألمان','c-phr','phr');
-C.phrases.forEach(function(x){c.appendChild(el('div','ex','<b>'+esc(x.de)+'</b><span>'+esc(x.ar)+'</span>'))});
+c.appendChild(el('p','note','دوس 🔊 تسمع الجملة بصوت ألماني طبيعي، و🐢 تسمعها بالراحة. لو الصوت مش شغال عندك، هيتقرا بصوت المتصفح.'));
+function phraseTTS(s){return String(s).replace(/\(([^)]*)\)/g,'$1').replace(/\s*\/\s*/g,' oder ').replace(/\s*\.\.\.\s*$/,'.')}
+C.phrases.forEach(function(x,pi){
+ var row=el('div','ex phr','<b>'+esc(x.de)+'</b><span>'+esc(x.ar)+'</span>');
+ var au=new Audio();au.preload='none';au.src='ch'+C.id+'-p'+(pi+1)+'.mp3';var fail=false;au.onerror=function(){fail=true};
+ function playPhrase(r){if(fail){speak(phraseTTS(x.de),r);return}
+  try{au.playbackRate=r;au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){fail=true;speak(phraseTTS(x.de),r)})}catch(e){fail=true;speak(phraseTTS(x.de),r)}}
+ var pb=el('div','prow');
+ pb.appendChild(spBtn('🔊','اسمع الجملة بالألماني',function(){playPhrase(1)}));
+ pb.appendChild(spBtn('🐢','اسمعها بالراحة',function(){playPhrase(.7)},' slow'));
+ row.appendChild(pb);c.appendChild(row)});
 c=card('تدريب ١','اختبار سريع: '+C.quiz.length+' أسئلة','c-quiz','quiz');
 var qb=el('div');c.appendChild(qb);
 function quiz(i,score){
