@@ -47,3 +47,10 @@ body[data-page=a1] .gttitle{font-size:15px}
  body[data-page=a1]{font-size:18.5px}
  body[data-page=a1] .hero-box h1{font-size:27px}
 }
+
+/* ---------- section pages: current section + next control ---------- */
+.tsec.on{border-color:#38bdf8;background:rgba(56,189,248,.14)}
+.nextbox{display:flex;flex-direction:column;gap:10px;margin:18px 0 0}
+.nextbox .btn{margin:0}
+.nextbox .nextbtn{font-size:1.05em}
+.nextbox .backbtn{background:var(--pill);color:var(--ink);border:2px solid var(--line);box-shadow:none}

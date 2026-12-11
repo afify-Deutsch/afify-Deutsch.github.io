@@ -1,4 +1,4 @@
-/* A1 renderer: Kapitel → Teil 1 / Teil 2 → (كلمات / قواعد / استماع / اختبار) */
+/* A1 renderer: Kapitel → Teil 1 / Teil 2 → (Wortschatz / Grammatik / Hören / Test) */
 (function(){
 var root=document.getElementById('app'),C=window.CHAPTER;
 if(!C||!C.teile){root.innerHTML='<p class="note">محتوى الفصل مش محمّل.</p>';return}
@@ -86,67 +86,101 @@ function quizDone(t,tid){var n=0;for(var i=0;i<t.quiz.length;i++){if(XP.tag('q'+
 var content=el('div');root.appendChild(content);
 function clear(){content.innerHTML='';window.scrollTo(0,0)}
 
+/* ---------- sections ---------- */
+var SECS=[['w','Wortschatz','📇'],['g','Grammatik','📐'],['l','Hören','🎧'],['q','Test','①']];
+function secName(k){for(var i=0;i<SECS.length;i++)if(SECS[i][0]===k)return SECS[i][1];return ''}
+function secIcon(k){for(var i=0;i<SECS.length;i++)if(SECS[i][0]===k)return SECS[i][2];return ''}
+function secCount(t,k){return k==='w'?t.words.length+' Wörter':k==='g'?t.grammar.length+' Regeln':k==='l'?t.listening.length+' Übungen':t.quiz.length+' Fragen'}
+function secDesc(k){
+ if(k==='w')return 'كل كلمة ومعاها جملة ألماني وترجمتها، ونطق عادي وبطيء وإعادة.';
+ if(k==='g')return 'القواعد المهمة في الجزء ده بالشرح والجداول.';
+ if(k==='l')return 'اسمع الحوار وبعدين جاوب. نص الحوار بيظهر بعد الإجابة.';
+ return 'اختبار سريع على الجزء ده. كل إجابة صح بتاخد 10 XP.';
+}
+function nextSec(k){for(var i=0;i<SECS.length-1;i++)if(SECS[i][0]===k)return SECS[i+1];return null}
+
+var content=el('div');root.appendChild(content);
+function clear(){content.innerHTML='';window.scrollTo(0,0)}
+
 /* ---------- chapter home: pick a Teil ---------- */
 function drawHome(){
  clear();
  document.title=C.title+' | Deutsch mit Ahmed';
  var totalWords=0;C.teile.forEach(function(t){totalWords+=t.words.length});
- var h=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+knum()+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+totalWords+' كلمة</span><span class="chip">'+C.teile.length+' Teil</span></div>');
- content.appendChild(h);
+ content.appendChild(el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+knum()+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+totalWords+' Wörter</span><span class="chip">'+C.teile.length+' Teil</span></div>'));
  var g=el('div','teilgrid');
  C.teile.forEach(function(t){
   var tid=tidOf(t);
-  var a=el('a','tcard');
-  a.href='#t'+t.n;
+  var a=el('a','tcard');a.href='#t'+t.n;
   a.appendChild(el('p','tnum','TEIL '+t.n));
   a.appendChild(el('h3','',esc(t.title)));
   a.appendChild(el('p','tde',esc(t.de)));
   a.appendChild(el('p','tseiten',esc(t.seiten)));
   var pr=el('div','tprog');
-  pr.appendChild(el('span','','📇 '+wordsDone(t,tid)+'/'+t.words.length+' كلمة'));
-  pr.appendChild(el('span','','✅ '+quizDone(t,tid)+'/'+t.quiz.length+' اختبار'));
+  pr.appendChild(el('span','','📇 '+wordsDone(t,tid)+'/'+t.words.length+' Wörter'));
+  pr.appendChild(el('span','','✅ '+quizDone(t,tid)+'/'+t.quiz.length+' Test'));
   a.appendChild(pr);
   var secs=el('div','tsecs');
-  [['w','📇','الكلمات',t.words.length+' كلمة'],['g','📐','القواعد',t.grammar.length+' قاعدة'],['l','🎧','الاستماع',t.listening.length+' تدريب'],['q','١','الاختبار',t.quiz.length+' سؤال']].forEach(function(s){
-   var b=el('span','tsec','<b>'+s[1]+'</b><span>'+s[2]+'<small>'+s[3]+'</small></span>');
+  SECS.forEach(function(s){
+   var b=el('span','tsec','<b>'+s[2]+'</b><span>'+s[1]+'<small>'+secCount(t,s[0])+'</small></span>');
    b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();location.hash='#t'+t.n+'/'+s[0]};
    secs.appendChild(b)});
   a.appendChild(secs);
   g.appendChild(a)});
  content.appendChild(g);
- content.appendChild(el('p','note','كل Teil فيه أربع حاجات: الكلمات، القواعد، تدريبات الاستماع، والاختبار. المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحة أو صوتية منه.'));
+ content.appendChild(el('p','note','كل Teil فيه أربع صفحات منفصلة: Wortschatz، Grammatik، Hören، Test. المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحة أو صوتية منه.'));
 }
 
-/* ---------- Teil view ---------- */
+/* ---------- Teil overview ---------- */
 function drawTeil(t){
  clear();
  var tid=tidOf(t);
- document.title=t.title+' · Kapitel '+knum()+' Teil '+t.n+' | Deutsch mit Ahmed';
- var cr=el('a','crumb','← رجوع للفصل: Teil 1 و Teil 2');cr.href='#home';content.appendChild(cr);
+ document.title='Teil '+t.n+' · Kapitel '+knum()+' | Deutsch mit Ahmed';
+ var cr=el('a','crumb','← Kapitel '+knum());cr.href='#home';content.appendChild(cr);
  content.appendChild(el('div','hero-box','<h1>'+esc(t.title)+'</h1><p class="hde">TEIL '+t.n+' · '+esc(t.de)+'</p><p>'+esc(t.seiten)+'</p><div class="chips">'+(t.topics||[]).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div>'));
  var nav=el('div','tsecs');
- [['words','📇','الكلمات',t.words.length+' كلمة'],['gram','📐','القواعد',t.grammar.length+' قاعدة'],['listen','🎧','الاستماع',t.listening.length+' تدريب'],['quiz','١','الاختبار',t.quiz.length+' سؤال']].forEach(function(s){
-  var b=el('span','tsec','<b>'+s[1]+'</b><span>'+s[2]+'<small>'+s[3]+'</small></span>');
-  b.onclick=function(){var x=document.getElementById(s[0]);if(x)x.scrollIntoView({behavior:'smooth',block:'start'})};
+ SECS.forEach(function(s){
+  var b=el('span','tsec','<b>'+s[2]+'</b><span>'+s[1]+'<small>'+secCount(t,s[0])+'</small></span>');
+  b.onclick=function(){location.hash='#t'+t.n+'/'+s[0]};
   nav.appendChild(b)});
  content.appendChild(nav);
+ var pr=el('div','tprog');
+ pr.appendChild(el('span','','📇 '+wordsDone(t,tid)+'/'+t.words.length+' Wörter'));
+ pr.appendChild(el('span','','✅ '+quizDone(t,tid)+'/'+t.quiz.length+' Test'));
+ content.appendChild(pr);
+ content.appendChild(el('p','note','اختار صفحة من الأربعة فوق. كل صفحة لوحدها، وفي آخر كل صفحة زر للصفحة اللي بعدها.'));
+}
 
- drawWords(t,tid);
- drawGrammar(t,tid);
- drawListening(t,tid);
- drawQuiz(t,tid);
-
+/* ---------- one section = one page ---------- */
+function drawSection(t,k){
+ clear();
+ var tid=tidOf(t);
+ document.title=secName(k)+' · Kapitel '+knum()+' Teil '+t.n+' | Deutsch mit Ahmed';
+ var cr=el('a','crumb','← Teil '+t.n);cr.href='#t'+t.n;content.appendChild(cr);
+ content.appendChild(el('div','hero-box','<h1>'+esc(secName(k))+'</h1><p class="hde">TEIL '+t.n+' · '+esc(t.de)+'</p><p>'+esc(secDesc(k))+'</p><div class="chips"><span class="chip">'+secCount(t,k)+'</span></div>'));
+ var nav=el('div','tsecs');
+ SECS.forEach(function(s){
+  var b=el('span','tsec'+(s[0]===k?' on':''),'<b>'+s[2]+'</b><span>'+s[1]+'<small>'+secCount(t,s[0])+'</small></span>');
+  b.onclick=function(){location.hash='#t'+t.n+'/'+s[0]};
+  nav.appendChild(b)});
+ content.appendChild(nav);
+ var c=el('section','card');content.appendChild(c);
+ if(k==='w')drawWords(c,t,tid);
+ else if(k==='g')drawGrammar(c,t,tid);
+ else if(k==='l')drawListening(c,t,tid);
+ else drawQuiz(c,t,tid);
+ var box=el('div','nextbox');
+ var nx=nextSec(k);
+ if(nx){var a=el('a','btn nextbtn','Weiter: '+nx[1]+' →');a.href='#t'+t.n+'/'+nx[0];box.appendChild(a)}
+ else{var b2=el('a','btn nextbtn','Zurück zu Teil '+t.n+' →');b2.href='#t'+t.n;box.appendChild(b2)}
+ var back=el('a','btn backbtn','← Teil '+t.n+' · Übersicht');back.href='#t'+t.n;box.appendChild(back);
+ content.appendChild(box);
  content.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
  var f=el('a','btn fbbtn','💡 عندك اقتراح أو مشكلة في الصفحة؟ قولنا هنا');f.href='feedback.html';content.appendChild(f);
 }
 
-function card(label,title,id){
- var c=el('section','card');if(id)c.id=id;
- c.appendChild(el('p','label',label));c.appendChild(el('h2','',title));content.appendChild(c);return c}
-
-/* ---------- 1) words ---------- */
-function drawWords(t,tid){
- var c=card('كلمات Teil '+t.n,'كل كلمة ومعاها جملة ألماني وترجمتها، ونطق عادي وبطيء','words');
+/* ---------- 1) Wortschatz ---------- */
+function drawWords(c,t,tid){
  var ws=t.words.map(normW);
  var wmode='list',wbody=el('div'),wstats=el('p','note'),mtog=el('div','chips fl');
  [['list','📋 كلمة وجملة'],['cards','🎴 كروت للحفظ']].forEach(function(mm,i){
@@ -187,9 +221,8 @@ function drawWords(t,tid){
  c.appendChild(el('p','note','دوس ✅ عرفتها أو 🟡 محتاجة مراجعة تحت كل كلمة، واللي بتعلّم عليه محتاج مراجعة بيتجمع في <a href="review.html">صفحة المراجعة</a>. <i class="tag t-der">der</i> <i class="tag t-die">die</i> <i class="tag t-das">das</i> ألوان الأسماء.'));
 }
 
-/* ---------- 2) grammar ---------- */
-function drawGrammar(t,tid){
- var c=card('قواعد Teil '+t.n,'القواعد المهمة في الجزء ده','gram');
+/* ---------- 2) Grammatik ---------- */
+function drawGrammar(c,t,tid){
  t.grammar.forEach(function(r){
   c.appendChild(el('h3','sec-h',esc(r.title)+(r.sub?' <small class="de">'+esc(r.sub)+'</small>':'')));
   c.appendChild(el('p','',esc(r.text)));
@@ -198,9 +231,8 @@ function drawGrammar(t,tid){
  });
 }
 
-/* ---------- 3) listening ---------- */
-function drawListening(t,tid){
- var c=card('تدريبات الاستماع · Teil '+t.n,'🎧 Hörübungen','listen');
+/* ---------- 3) Hören ---------- */
+function drawListening(c,t,tid){
  c.appendChild(el('p','note','اسمع الحوار (▶ عادي أو 🐢 بالراحة) وبعدين جاوب. نص الحوار بيظهر بعد ما تجاوب.'));
  t.listening.forEach(function(L,li){
   var box=el('div','lbox');box.dir='ltr';
@@ -228,9 +260,8 @@ function drawListening(t,tid){
   c.appendChild(box)});
 }
 
-/* ---------- 4) quiz ---------- */
-function drawQuiz(t,tid){
- var c=card('اختبار Teil '+t.n,'اختبار سريع: '+t.quiz.length+' أسئلة','quiz');
+/* ---------- 4) Test ---------- */
+function drawQuiz(c,t,tid){
  var qb=el('div');c.appendChild(qb);
  function run(i,score){
   qb.innerHTML='';
@@ -264,16 +295,11 @@ function drawQuiz(t,tid){
 function route(){
  var h=(location.hash||'').replace(/^#/,'');
  if(!h||h==='home'){drawHome();return}
- var m=/^t(\d)(?:\/(w|g|l|q))?$/.exec(h);
+ var m=/^t(\d)(?:\/([wglq]))?$/.exec(h);
  if(!m){drawHome();return}
  var t=null;C.teile.forEach(function(x){if(x.n===+m[1])t=x});
  if(!t){drawHome();return}
- drawTeil(t);
- if(m[2]){
-  var map={w:'words',g:'gram',l:'listen',q:'quiz'};
-  var node=document.getElementById(map[m[2]]);
-  if(node)setTimeout(function(){node.scrollIntoView({block:'start'})},60);
- }
+ if(m[2])drawSection(t,m[2]);else drawTeil(t);
 }
 addEventListener('hashchange',route);
 route();
