@@ -18,3 +18,32 @@
 .tsec small{display:block;color:var(--ink2);font-weight:700;font-size:12.5px;margin-top:2px}
 .tsec:hover,.tsec:focus{border-color:var(--c)}
 .tcard .tsecs{margin-top:14px}
+
+/* ---------- bigger text for A1 pages (~12%) ---------- */
+body[data-page=a1]{font-size:19px}
+body[data-page=a1] .hero-box h1{font-size:30px}
+body[data-page=a1] .q{font-size:20px}
+body[data-page=a1] .note{font-size:15.5px}
+body[data-page=a1] .label{font-size:14.5px}
+body[data-page=a1] .chip{font-size:15.5px}
+body[data-page=a1] .pill{font-size:16.5px}
+body[data-page=a1] .prog{font-size:15.5px}
+body[data-page=a1] .crumb{font-size:15.5px}
+body[data-page=a1] .tcard h3{font-size:23px}
+body[data-page=a1] .tcard .tnum{font-size:14.5px}
+body[data-page=a1] .tcard .tde{font-size:15.5px}
+body[data-page=a1] .tcard .tseiten{font-size:14.5px}
+body[data-page=a1] .tprog span{font-size:14.5px}
+body[data-page=a1] .tsec{font-size:17.5px}
+body[data-page=a1] .tsec small{font-size:14px}
+body[data-page=a1] .gttitle{font-size:15px}
+@media(min-width:561px){
+ body[data-page=a1] table.gt th{font-size:14.5px}
+ body[data-page=a1] table.gt td{font-size:15px}
+ body[data-page=a1] table.gt td.gfirst{font-size:14.5px}
+}
+@media(max-width:560px){
+ body[data-page=a1] .pill{font-size:15px}
+ body[data-page=a1]{font-size:18.5px}
+ body[data-page=a1] .hero-box h1{font-size:27px}
+}
