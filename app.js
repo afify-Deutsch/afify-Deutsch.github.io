@@ -103,10 +103,10 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
  LV.forEach(function(L){
   var lv=card('المستوى','<span class="badge">'+esc(L.tag)+'</span> '+esc(L.note||''),'c-lv');
   L.chapters.forEach(function(ch,i){
-   var req=ch.gate?(UNLOCK[ch.n]||0):0,a;
-   var open=ch.ready&&ch.href&&(!ch.gate||ch.n===1||unlockAll()||XP.get()>=req);
+   var req=UNLOCK[i+1]||0,a;
+   var open=ch.ready&&ch.href&&(unlockAll()||XP.get()>=req);
    if(open){a=el('a','chbtn','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>←</em>');a.href=ch.href}
-   else if(ch.ready&&ch.href)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
+   else if(ch.ready&&ch.href&&req)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
    else a=el('div','chbtn lock','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>Bald</em>');
    a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
  });

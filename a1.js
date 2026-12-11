@@ -241,7 +241,7 @@ function drawGrammar(c,t,tid){
    d.appendChild(el('b','',esc(x[0])));
    d.appendChild(el('span','',esc(x[1])));
    var row=el('div','prow');
-   row.appendChild(audioBtn('a1t'+t.n+'-g'+(ri+1)+'-s'+(si+1)+'.mp3?v=1',x[0]));
+   row.appendChild(audioBtn((C.audioPrefix||'a1t')+t.n+'-g'+(ri+1)+'-s'+(si+1)+'.mp3?v=1',x[0]));
    d.appendChild(row);
    c.appendChild(d)});
  });
