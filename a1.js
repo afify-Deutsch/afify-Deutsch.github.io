@@ -222,12 +222,28 @@ function drawWords(c,t,tid){
 }
 
 /* ---------- 2) Grammatik ---------- */
+function audioBtn(url,txt){
+ var au=new Audio();au.preload='none';au.src=url;var fail=false;au.onerror=function(){fail=true};
+ var clean=String(txt).replace(/\s*\u2014\s*/g,', ');
+ function play(){
+  if(fail){speak(clean,1);return}
+  try{au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){fail=true;speak(clean,1)})}catch(e){fail=true;speak(clean,1)}
+ }
+ return spBtn('\ud83d\udd0a','\u0627\u0633\u0645\u0639 \u0627\u0644\u062c\u0645\u0644\u0629',play);
+}
 function drawGrammar(c,t,tid){
- t.grammar.forEach(function(r){
+ t.grammar.forEach(function(r,ri){
   c.appendChild(el('h3','sec-h',esc(r.title)+(r.sub?' <small class="de">'+esc(r.sub)+'</small>':'')));
   c.appendChild(el('p','',esc(r.text)));
   if(r.tables)r.tables.forEach(function(tb){c.appendChild(gtTable(tb))});
-  (r.examples||[]).forEach(function(x){c.appendChild(el('div','ex','<b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'))});
+  (r.examples||[]).forEach(function(x,si){
+   var d=el('div','ex gex');
+   d.appendChild(el('b','',esc(x[0])));
+   d.appendChild(el('span','',esc(x[1])));
+   var row=el('div','prow');
+   row.appendChild(audioBtn('a1t'+t.n+'-g'+(ri+1)+'-s'+(si+1)+'.mp3?v=1',x[0]));
+   d.appendChild(row);
+   c.appendChild(d)});
  });
 }
 
