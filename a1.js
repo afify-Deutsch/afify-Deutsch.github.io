@@ -79,7 +79,7 @@ function gtTable(t){var w=el('div','gtwrap');
  w.appendChild(tb);return w}
 function normW(w){return Array.isArray(w)?{de:w[0],ar:w[1],e:w[2],ex:w[3]||null}:w}
 function tidOf(t){return C.id*10+t.n}
-function knum(){return Math.floor(C.id/10)}
+function knum(){return C.num||Math.floor(C.id/10)}
 function wordsDone(t,tid){var n=0;t.words.forEach(function(w0){var w=normW(w0);if(wtGet(tid,w.de)===1)n++});return n}
 function quizDone(t,tid){var n=0;for(var i=0;i<t.quiz.length;i++){if(XP.tag('q'+tid+':'+i))n++}return n}
 
