@@ -205,7 +205,7 @@ function drawListening(t,tid){
  t.listening.forEach(function(L,li){
   var box=el('div','lbox');box.dir='ltr';
   box.appendChild(el('h3','','🎧 Übung '+(li+1)+(L.title?' · '+esc(L.title):'')));
-  var au=new Audio();au.preload='none';au.src=L.id+'.mp3';var fail=false;au.onerror=function(){fail=true};
+  var au=new Audio();au.preload='none';au.src=L.id+'.mp3?v=2';var fail=false;au.onerror=function(){fail=true};
   function sp(r){speak(L.text.replace(/^[AB]:\s*/mg,''),r)}
   function play(r){if(fail){sp(r);return}try{au.playbackRate=r;au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){fail=true;sp(r)})}catch(e){fail=true;sp(r)}}
   var pr=el('div','prow');
