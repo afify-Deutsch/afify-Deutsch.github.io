@@ -98,13 +98,18 @@ if(PAGE==='index'){
  var dl=el('a','btn dictbtn','🔎 القاموس: دوّر على أي كلمة وسمع نطقها');dl.href='woerterbuch.html';root.appendChild(dl);
 var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتاجة مراجعة');rvl.href='review.html';root.appendChild(rvl);
  root.appendChild(fbCard());
- var lv=card('المستوى','<span class="badge">A2.1</span> الفصول من ١ لـ ٦','c-lv');
  var cols=['#3b82f6','#ec4899','#14b8a6','#f59e0b','#8b5cf6','#22c55e'];
- CHAPTERS.forEach(function(ch,i){var req=UNLOCK[ch.n]||0;
-  var open=ch.ready&&(ch.n===1||unlockAll()||XP.get()>=req),a;
-  if(open){a=el('a','chbtn','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>←</em>');a.href='kapitel-'+ch.n+'.html'}
-  else a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>'+(ch.ready?'يفتح عند '+req+' XP':'قريبًا')+'</em>');
-  a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
+ var LV=window.LEVELS||[{tag:'A2.1',note:'الفصول من ١ لـ ٦',chapters:CHAPTERS.map(function(c){return{n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}})}];
+ LV.forEach(function(L){
+  var lv=card('المستوى','<span class="badge">'+esc(L.tag)+'</span> '+esc(L.note||''),'c-lv');
+  L.chapters.forEach(function(ch,i){
+   var req=ch.gate?(UNLOCK[ch.n]||0):0,a;
+   var open=ch.ready&&ch.href&&(!ch.gate||ch.n===1||unlockAll()||XP.get()>=req);
+   if(open){a=el('a','chbtn','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>←</em>');a.href=ch.href}
+   else if(ch.ready&&ch.href)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
+   else a=el('div','chbtn lock','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>Bald</em>');
+   a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
+ });
  root.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
  return;
 }

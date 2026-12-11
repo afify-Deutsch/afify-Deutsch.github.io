@@ -6,3 +6,23 @@ window.CHAPTERS = [
  {n:5,title:'الحياة في المدينة',de:'Leben in der Stadt',ready:true},
  {n:6,title:'عوالم الشغل',de:'Arbeitswelten',ready:true}
 ];
+window.LEVELS = [
+ {tag:'A1.1', note:'Netzwerk neu A1.1 · الفصول ١–٦', chapters:[
+  {n:1,title:'أهلاً! التعرّف بالنفس',de:'Guten Tag!',ready:true,href:'a1-kapitel-1.html'},
+  {n:2,title:'أصحاب وزمايل وشغل',de:'Freunde, Kollegen und ich',ready:false},
+  {n:3,title:'في هامبورج',de:'In Hamburg',ready:false},
+  {n:4,title:'بالهنا والشفا',de:'Guten Appetit!',ready:false},
+  {n:5,title:'اليوم والعيلة',de:'Alltag und Familie',ready:false},
+  {n:6,title:'وقت مع الأصحاب',de:'Zeit mit Freunden',ready:false}
+ ]},
+ {tag:'A1.2', note:'Netzwerk neu A1.2 · الفصول ٧–١٢', chapters:[
+  {n:7,title:'شغل كل يوم',de:'Arbeitsalltag',ready:false},
+  {n:8,title:'لائق وصحّي',de:'Fit und gesund',ready:false},
+  {n:9,title:'شقتي',de:'Meine Wohnung',ready:false},
+  {n:10,title:'دراسة وشغل',de:'Studium und Beruf',ready:false},
+  {n:11,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:false},
+  {n:12,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:false}
+ ]},
+ {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, chapters:window.CHAPTERS.map(function(c){
+   return {n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}}) }
+];
