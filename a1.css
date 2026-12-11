@@ -1,0 +1,20 @@
+/* ---------- A1 chapters: Kapitel → Teil 1 / Teil 2 → 4 sections ---------- */
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;font-size:14px;font-weight:800;color:var(--ink2);text-decoration:none;border:1.5px solid var(--line);background:var(--pill);border-radius:99px;padding:6px 14px}
+.crumb:hover{color:var(--ink);border-color:var(--c)}
+.teilgrid{display:grid;gap:14px;margin:0 0 10px}
+@media(min-width:780px){.teilgrid{grid-template-columns:1fr 1fr}}
+.tcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:22px;padding:16px 16px 18px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.tcard .tnum{margin:0;font-size:13px;font-weight:900;color:#38bdf8;letter-spacing:.08em}
+.tcard h3{margin:4px 0 2px;font-size:21px;line-height:1.35}
+.tcard .tde{margin:0;color:var(--ink2);font-weight:800;font-size:14px;direction:ltr;text-align:left;unicode-bidi:isolate}
+.tcard .tseiten{margin:8px 0 0;font-size:13px;color:var(--ink2);font-weight:700;direction:ltr;text-align:left}
+.tprog{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tprog span{background:var(--card2);border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:800;color:var(--ink2)}
+.tsecs{display:grid;gap:10px;margin:14px 0 0}
+@media(min-width:520px){.tsecs{grid-template-columns:1fr 1fr}}
+.tsec{display:flex;align-items:center;gap:12px;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:right}
+.tsec>b{font-size:22px;line-height:1}
+.tsec>span{display:block}
+.tsec small{display:block;color:var(--ink2);font-weight:700;font-size:12.5px;margin-top:2px}
+.tsec:hover,.tsec:focus{border-color:var(--c)}
+.tcard .tsecs{margin-top:14px}
