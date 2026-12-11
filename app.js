@@ -90,7 +90,7 @@ function addHead(title,intro,chipsArr){root.appendChild(el('div','hero-box','<h1
 function fbCard(){var f=el('a','btn fbbtn','💡 عندك اقتراح أو مشكلة في الموقع؟ قولنا هنا');f.href='feedback.html';return f}
 if(PAGE==='index'){
  document.title='Deutsch mit Ahmed';
- addHead('📚 منصة تعلم الألماني','شرح بالمصري وتدريبات وألعاب وسماع وقاموس على مستوى Netzwerk neu A2.1',['كروت كلمات','قواعد','اختبارات','ألعاب','صور','كتابة','سماع','قاموس']);
+ addHead('📚 منصة تعلم الألماني','شرح بالمصري وتدريبات وألعاب وسماع وقاموس على ٣ مستويات: Netzwerk neu A1.1 و A1.2 و A2.1',['كروت كلمات','قواعد','اختبارات','ألعاب','صور','كتابة','سماع','قاموس']);
  var nu=nextUnlock();
  if(nu)root.appendChild(el('p','note','اجمع ⚡ XP من التدريبات (أول إجابة صح في كل تمرين بتحسب) عشان تفتح <b>الفصل '+nu.n+'</b> عند '+nu.need+' XP. معاك دلوقتي '+XP.get()+'.'));
  else root.appendChild(el('p','note','كل الفصول اتفتحت ليك. كمّل تدريبات واجمع XP! 🏆'));
