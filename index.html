@@ -172,7 +172,9 @@ try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.docu
   me.hidden=false;
   me.innerHTML='إنت داخل باسم <b>'+esc(meP.nickname)+'</b> · ⚡ '+lxp()+' XP';
   sw.hidden=false;
-  LB.pinStatus(meP.id,meP.secret).then(function(has){if(!has)ps.hidden=false}).catch(function(){});
+  LB.pinStatus(meP.id,meP.secret).then(function(has){if(!has)ps.hidden=false})
+   .catch(function(err){if(err==='auth'){try{localStorage.removeItem('lbPlayer')}catch(e){}
+     lf.hidden=false;me.hidden=true;sw.hidden=true;ps.hidden=true}});
  }
  sw.onclick=function(){
   if(!confirm('تسجيل باسم تاني؟ حسابك القديم هيتقفل من الجهاز ده.'))return;
