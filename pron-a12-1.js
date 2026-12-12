@@ -130,7 +130,7 @@
   wrap.appendChild(top);
   var deLine=el('div','pron-de',s.de);deLine.style.display='none';
   wrap.appendChild(deLine);
-  var hint=el('p','pron-hint','الجملة بالألماني مخفية. اسمعها بالزرار، قولها بنفسك، وبعد «تأكيد» هتظهر كلمة بكلمة.');
+  var hint=el('p','pron-hint','الألماني مخفي');
   wrap.appendChild(hint);
 
   var ctl=el('div','pron-ctl');
@@ -272,10 +272,10 @@
  function build(){
   css();
   var sec=el('section','card');sec.id='pronBlock';
-  sec.appendChild(el('h3','sec-h','🗣️ تمرين النطق (تجربة)'));
-  sec.appendChild(el('p','note','قدامك المعنى بالعربي. اسمع الألماني بالزرار، قول الجملة بالألماني، وكلامك بيظهر على الشاشة وأنت بتتكلم. لما تدوس «تأكيد» الجملة الألماني تظهر وبنقارنها بكلمة بكلمة ونقولك أنهي كلمة مش مطابقة. مفيش صوت بيترفع على سيرفر بتاعنا ولا بيتحفظ عندنا.'));
+  sec.appendChild(el('h3','sec-h','Sprechen'));
+  sec.appendChild(el('p','note','اسمع • قول • أكّد'));
   SENTS.forEach(function(s){sec.appendChild(item(s))});
-  sec.appendChild(el('p','note','التعرف على الكلام بيستخدم خدمة المتصفح نفسه (كروم/أندرويد). في سفاري الآيفون: تسجيل وتسمع نفسك وتقارن بالنص بنفسك.'));
+
   return sec;
  }
  function place(){
