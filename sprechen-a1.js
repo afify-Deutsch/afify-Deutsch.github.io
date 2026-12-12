@@ -146,7 +146,12 @@
   wrap.appendChild(out);
 
   var state='idle',recog=null,stopRec=null,lastText='',mr=null;
-  var disp=s.de.replace(/[.,!?;:]+$/,'').split(/\s+/);
+  var disp=[];
+  s.de.split(/\s+/).forEach(function(w){
+   var parts=norm(w).split(' ').filter(Boolean);
+   if(parts.length===1)disp.push(w.replace(/[.,!?;:]+$/,''));
+   else if(parts.length>1)parts.forEach(function(p){disp.push(p)});
+  });
 
   function livePaint(txt){
    if(!txt){live.className='spr-live on ph';live.textContent='النص هيظهر هنا وأنت بتتكلم…';return}
