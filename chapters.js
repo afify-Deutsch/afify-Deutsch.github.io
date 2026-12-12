@@ -9,11 +9,11 @@ window.CHAPTERS = [
 window.LEVELS = [
  {tag:'A1.1', note:'Netzwerk neu A1.1 · الفصول ١–٦', chapters:[
   {n:1,title:'أهلاً! التعرّف بالنفس',de:'Guten Tag!',ready:true,href:'a1-kapitel-1.html'},
-  {n:2,title:'أصحاب وزمايل وشغل',de:'Freunde, Kollegen und ich',ready:false},
-  {n:3,title:'في هامبورج',de:'In Hamburg',ready:false},
-  {n:4,title:'بالهنا والشفا',de:'Guten Appetit!',ready:false},
-  {n:5,title:'اليوم والعيلة',de:'Alltag und Familie',ready:false},
-  {n:6,title:'وقت مع الأصحاب',de:'Zeit mit Freunden',ready:false}
+  {n:2,title:'أصحاب وزمايل وشغل',de:'Freunde, Kollegen und ich',ready:true,href:'a1-kapitel-2.html'},
+  {n:3,title:'في هامبورج',de:'In Hamburg',ready:true,href:'a1-kapitel-3.html'},
+  {n:4,title:'بالهنا والشفا',de:'Guten Appetit!',ready:true,href:'a1-kapitel-4.html'},
+  {n:5,title:'اليوم والعيلة',de:'Alltag und Familie',ready:true,href:'a1-kapitel-5.html'},
+  {n:6,title:'وقت مع الأصحاب',de:'Zeit mit Freunden',ready:true,href:'a1-kapitel-6.html'}
  ]},
  {tag:'A1.2', note:'Netzwerk neu A1.2 · الفصول ١–٦', chapters:[
   {n:1,title:'شغل كل يوم',de:'Arbeitsalltag',ready:true,href:'a12-kapitel-1.html'},
