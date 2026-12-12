@@ -17,11 +17,11 @@ window.LEVELS = [
  ]},
  {tag:'A1.2', note:'Netzwerk neu A1.2 · الفصول ١–٦', chapters:[
   {n:1,title:'شغل كل يوم',de:'Arbeitsalltag',ready:true,href:'a12-kapitel-1.html'},
-  {n:2,title:'لائق وصحّي',de:'Fit und gesund',ready:false},
-  {n:3,title:'شقتي',de:'Meine Wohnung',ready:false},
-  {n:4,title:'دراسة وشغل',de:'Studium und Beruf',ready:false},
-  {n:5,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:false},
-  {n:6,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:false}
+  {n:2,title:'لائق وصحّي',de:'Fit und gesund',ready:true,href:'a12-kapitel-2.html'},
+  {n:3,title:'شقتي',de:'Meine Wohnung',ready:true,href:'a12-kapitel-3.html'},
+  {n:4,title:'دراسة وشغل',de:'Studium und Beruf',ready:true,href:'a12-kapitel-4.html'},
+  {n:5,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:true,href:'a12-kapitel-5.html'},
+  {n:6,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:true,href:'a12-kapitel-6.html'}
  ]},
  {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, chapters:window.CHAPTERS.map(function(c){
    return {n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}}) }
