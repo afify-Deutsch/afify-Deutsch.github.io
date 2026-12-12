@@ -130,7 +130,8 @@
   wrap.appendChild(top);
   var deLine=el('div','pron-de',s.de);deLine.style.display='none';
   wrap.appendChild(deLine);
-  wrap.appendChild(el('p','pron-hint','الجملة بالألماني مخفية. اسمعها بالزرار، قولها بنفسك، وبعد «تأكيد» هتظهر كلمة بكلمة.'));
+  var hint=el('p','pron-hint','الجملة بالألماني مخفية. اسمعها بالزرار، قولها بنفسك، وبعد «تأكيد» هتظهر كلمة بكلمة.');
+  wrap.appendChild(hint);
 
   var ctl=el('div','pron-ctl');
   var rec=el('button','btn pron-rec','🎙️ سجّل');rec.type='button';
@@ -155,7 +156,7 @@
   }
   function clearAll(){
    out.innerHTML='';lastText='';live.className='pron-live';live.textContent='';setOk(false);
-   deLine.style.display='none';
+   deLine.style.display='none';hint.style.display='block';
   }
   function start(){
    clearAll();
@@ -239,7 +240,7 @@
   };
   function showResult(heard){
    out.innerHTML='';
-   deLine.style.display='block';
+   deLine.style.display='block';hint.style.display='none';
    var T=norm(s.de).split(' ').filter(Boolean), H=norm(heard).split(' ').filter(Boolean);
    var res=align(T,H);
    var bad=0,okAll=true;
