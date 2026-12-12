@@ -89,8 +89,6 @@
    '.pron-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'+
    '.pron-de{font-weight:800;font-size:1.06em;direction:ltr;text-align:left;unicode-bidi:isolate;flex:1 1 auto}'+
    '.pron-ar{color:var(--ink2);margin:6px 0 0}'+
-   '.pron-prompt{font-weight:800;font-size:1.14em;flex:1 1 auto}'+
-   '.pron-hint{color:var(--ink2);font-size:.9em;font-weight:600;margin:8px 0 0}'+
    '.pron-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
    '.pron-ctl .btn{min-height:44px;margin-top:0;padding:8px 18px;font-size:.95em}'+
    '.pron-rec.on{background:linear-gradient(135deg,#ef4444,#b91c1c)}'+
@@ -117,7 +115,7 @@
  function item(s){
   var wrap=el('div','pron-item');
   var top=el('div','pron-top');
-  top.appendChild(el('div','pron-prompt',s.ar));
+  top.appendChild(el('div','pron-de',s.de));
   var au=null,fail=false;
   function audio(){if(!au){au=new Audio();au.preload='none';au.src=s.au+'?v=1';au.onerror=function(){fail=true}}return au}
   function play(rate){
@@ -130,10 +128,7 @@
   var b2=el('button','sp slow','🐢');b2.type='button';b2.title='اسمعها بالراحة';b2.onclick=function(){play(.7)};
   top.appendChild(b1);top.appendChild(b2);
   wrap.appendChild(top);
-  var deLine=el('div','pron-de',s.de);deLine.style.display='none';
-  wrap.appendChild(deLine);
-  var hint=el('p','pron-hint','الألماني مخفي');
-  wrap.appendChild(hint);
+  wrap.appendChild(el('div','pron-ar',s.ar));
 
   var ctl=el('div','pron-ctl');
   var rec=el('button','btn pron-rec','🎙️ سجّل');rec.type='button';
@@ -158,7 +153,6 @@
   }
   function clearAll(){
    out.innerHTML='';lastText='';live.className='pron-live';live.textContent='';setOk(false);
-   deLine.style.display='none';hint.style.display='block';
   }
   function start(){
    clearAll();
@@ -242,7 +236,6 @@
   };
   function showResult(heard){
    out.innerHTML='';
-   deLine.style.display='block';hint.style.display='none';
    var T=norm(s.de).split(' ').filter(Boolean), H=norm(heard).split(' ').filter(Boolean);
    var res=align(T,H);
    var bad=0,okAll=true;
