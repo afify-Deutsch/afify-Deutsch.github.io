@@ -47,6 +47,25 @@ html[data-theme=light] .lp-lb{color:#b45309}
 html[data-theme=light] .lp-foot{color:#475569}
 html[data-theme=light] h1 em{background:linear-gradient(115deg,#0284c7,#7c3aed 50%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme=light] .lp-feats li{background:#fff}
+.lp-login{display:flex;flex-direction:column;gap:8px;margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px}
+.lp-login[hidden]{display:none}
+.lp-login-t{margin:0;font-size:13.5px;font-weight:800;color:var(--ink2);text-align:center;line-height:1.5}
+.lp-login input{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:17px;font-weight:800;padding:0 12px;outline:none}
+.lp-login input:focus{border-color:#38bdf8}
+.lp-login input::placeholder{font-weight:600;font-size:14.5px;color:var(--ink2)}
+.lp-pin-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.lp-pin-row input{text-align:center;letter-spacing:.3em;font-size:19px}
+.lp-pin-row button{height:48px;border-radius:14px;border:0;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font:inherit;font-weight:900;font-size:16px;padding:0 18px;cursor:pointer}
+.lp-pin-row button:disabled{opacity:.7}
+.lp-login-msg{margin:0;font-size:13.5px;font-weight:700;text-align:center}
+.lp-login-msg:empty{display:none}
+.lp-login-msg.err{color:#f87171}
+.lp-login-msg.ok{color:#4ade80}
+.lp-me{margin:0;text-align:center;font-size:15px;font-weight:800;color:var(--ink)}
+.lp-me b{color:var(--gold)}
+html[data-theme=light] .lp-login-msg.err{color:#b91c1c}
+html[data-theme=light] .lp-login-msg.ok{color:#15803d}
+.lp-code-btn[hidden]{display:none}
 .lp-code-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:16px;border:1.5px dashed var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
 .lp-code-btn:active{transform:scale(.99)}
 .lp-code{display:flex;flex-direction:column;gap:8px;margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px}
@@ -81,8 +100,25 @@ html[data-theme=light] .lp-code-msg.ok{color:#15803d}
       <li><i>🎯</i> تدريبات وألعاب</li>
       <li><i>⚡</i> نقاط وترتيب</li>
     </ul>
+    <form class="lp-login" id="loginForm" novalidate>
+      <p class="lp-login-t">اكتب اسمك ورقم سري ٤ أرقام — نقاطك بتتحفظ باسمك وتظهر في الترتيب</p>
+      <input id="nickInput" type="text" maxlength="24" placeholder="اسمك (من ٢ لـ ٢٤ حرف)" dir="auto" autocomplete="nickname" aria-label="اسمك">
+      <div class="lp-pin-row">
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="الرقم السري" dir="ltr" aria-label="الرقم السري ٤ أرقام">
+        <button type="submit" id="loginGo">ادخل 🚀</button>
+      </div>
+      <p class="lp-login-msg" id="loginMsg" role="status"></p>
+    </form>
+    <p class="lp-me" id="meText" hidden></p>
+    <button class="lp-code-btn" id="switchBtn" type="button" hidden>مش إنت؟ سجّل اسم تاني</button>
+    <form class="lp-code" id="pinSetForm" hidden novalidate>
+      <p class="lp-login-t">حدد رقم سري لحسابك عشان تقدر ترجع من أي جهاز</p>
+      <input id="pinSetInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="٤ أرقام" dir="ltr" aria-label="الرقم السري الجديد">
+      <button type="submit">احفظ الرقم السري</button>
+      <p class="lp-code-msg" id="pinSetMsg" role="status"></p>
+    </form>
     <a class="lp-cta" href="platform.html">ادخل المنصة <span>←</span></a>
-    <p class="lp-hint">مجاني · من غير تسجيل دخول</p>
+    <p class="lp-hint">مجاني · نقاطك محفوظة باسمك</p>
     <button class="lp-code-btn" id="codeToggle" type="button">🔑 عندك كود استرجاع؟</button>
     <form class="lp-code" id="codeForm" hidden novalidate>
       <input id="codeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="اكتب الكود (٨ حروف وأرقام)" dir="ltr" aria-label="كود الاسترجاع">
@@ -94,25 +130,76 @@ html[data-theme=light] .lp-code-msg.ok{color:#15803d}
 
   <footer class="lp-foot">المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب.<nav class="lp-nav" aria-label="روابط المنصة"><a dir="ltr" href="kapitel-1.html">Kapitel 1: Und was machst du?</a><a dir="ltr" href="kapitel-2.html">Kapitel 2: Nach der Schulzeit</a><a dir="ltr" href="kapitel-3.html">Kapitel 3: Immer online?</a><a dir="ltr" href="kapitel-4.html">Kapitel 4: Große und kleine Gefühle</a><a dir="ltr" href="kapitel-5.html">Kapitel 5: Leben in der Stadt</a><a dir="ltr" href="kapitel-6.html">Kapitel 6: Arbeitswelten</a><a href="woerterbuch.html">القاموس</a><a href="leaderboard.html">لوحة المتصدرين</a><a href="feedback.html">اقتراح أو مشكلة</a></nav></footer>
 </main>
-<script src="lb.js?v=33"></script>
+<script src="lb.js?v=34"></script>
 <script>
 try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
 (function(){
- var tg=document.getElementById('codeToggle'),f=document.getElementById('codeForm'),inp=document.getElementById('codeInput'),go=document.getElementById('codeGo'),msg=document.getElementById('codeMsg');
+ var $=function(id){return document.getElementById(id)};
+ var lf=$('loginForm'),ni=$('nickInput'),pi=$('pinInput'),lg=$('loginGo'),lm=$('loginMsg');
+ var me=$('meText'),sw=$('switchBtn'),ps=$('pinSetForm'),psi=$('pinSetInput'),psm=$('pinSetMsg');
+ var tg=$('codeToggle'),f=$('codeForm'),inp=$('codeInput'),go=$('codeGo'),msg=$('codeMsg');
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+ function lxp(){return parseInt(localStorage.getItem('xp')||'0',10)||0}
+ function setMsg(el,cls,txt){el.className=cls;el.textContent=txt}
  function open(show){f.hidden=!show;tg.textContent=show?'✕ إخفاء':'🔑 عندك كود استرجاع؟';if(show)setTimeout(function(){inp.focus()},60)}
  tg.onclick=function(){open(f.hidden)};
+
+ lf.onsubmit=function(e){e.preventDefault();
+  var nick=ni.value.trim(),pin=pi.value.replace(/[^0-9]/g,'');
+  setMsg(lm,'lp-login-msg','');
+  if(nick.length<2){setMsg(lm,'lp-login-msg err','اكتب اسم من حرفين على الأقل.');ni.focus();return}
+  if(pin.length!==4){setMsg(lm,'lp-login-msg err','الرقم السري ٤ أرقام.');pi.focus();return}
+  lg.disabled=true;lg.textContent='بندخّلك...';
+  LB.pinEnter(nick,pin).then(function(r){
+    LB.applyRestore(r);
+    try{LB.syncNow(lxp())}catch(e){}
+    setMsg(lm,'lp-login-msg ok',(r.created?'أهلاً يا ':'رجعت يا ')+r.nickname+'! ⚡ '+r.xp+' XP — بندخّلك المنصة...');
+    setTimeout(function(){location.href='platform.html'},900);
+  }).catch(function(err){
+    var t=err==='bad_pin'?'الرقم السري مش صح. جرّب تاني.'
+      :err==='locked'?'جرّبت أرقام غلط كتير. استنى ربع ساعة وجرّب تاني.'
+      :err==='no_pin'?'الاسم ده متسجل قبل كده من غير رقم سري. لو هو حسابك، ادخل بكود الاسترجاع وبعدها حدد رقم سري.'
+      :err==='banned'?'الحساب ده محظور.'
+      :err==='bad_nickname'?'الاسم لازم من ٢ لـ ٢٤ حرف.'
+      :'حصلت مشكلة. جرّب تاني.';
+    setMsg(lm,'lp-login-msg err',t);
+  }).then(function(){lg.disabled=false;lg.textContent='ادخل 🚀'});
+ };
+
+ var meP=LB.player();
+ if(meP){
+  lf.hidden=true;
+  me.hidden=false;
+  me.innerHTML='إنت داخل باسم <b>'+esc(meP.nickname)+'</b> · ⚡ '+lxp()+' XP';
+  sw.hidden=false;
+  LB.pinStatus(meP.id,meP.secret).then(function(has){if(!has)ps.hidden=false}).catch(function(){});
+ }
+ sw.onclick=function(){
+  if(!confirm('تسجيل باسم تاني؟ حسابك القديم هيتقفل من الجهاز ده.'))return;
+  try{localStorage.removeItem('lbPlayer')}catch(e){}
+  location.reload();
+ };
+ ps.onsubmit=function(e){e.preventDefault();
+  var p=LB.player();if(!p)return;
+  var v=psi.value.replace(/[^0-9]/g,'');
+  if(v.length!==4){setMsg(psm,'lp-code-msg err','الرقم السري ٤ أرقام.');return}
+  LB.setPin(p.id,p.secret,v).then(function(){
+    ps.hidden=true;
+    setMsg(lm,'lp-login-msg ok','تم. تقدر ترجع بالاسم والرقم السري من أي جهاز.');
+  }).catch(function(m){setMsg(psm,'lp-code-msg err',m==='pin_exists'?'فيه رقم سري متسجل بالفعل.':'حصلت مشكلة. جرّب تاني.')});
+ };
+
  f.onsubmit=function(e){e.preventDefault();
   var code=inp.value.replace(/[^A-Za-z0-9]/g,'');
-  msg.className='lp-code-msg';msg.textContent='';
-  if(code.length<6){msg.className='lp-code-msg err';msg.textContent='اكتب الكود كامل (٨ حروف وأرقام).';return}
+  setMsg(msg,'lp-code-msg','');
+  if(code.length<6){setMsg(msg,'lp-code-msg err','اكتب الكود كامل (٨ حروف وأرقام).');return}
   go.disabled=true;go.textContent='بسترجع...';
   LB.restore(code).then(function(r){
     LB.applyRestore(r);
-    msg.className='lp-code-msg ok';msg.textContent='رجعت يا '+r.nickname+'! ⚡ '+r.xp+' XP — بندخّلك المنصة...';
+    setMsg(msg,'lp-code-msg ok','رجعت يا '+r.nickname+'! ⚡ '+r.xp+' XP — بندخّلك المنصة...');
     setTimeout(function(){location.href='platform.html'},900);
   }).catch(function(err){
-    msg.className='lp-code-msg err';
-    msg.textContent=(err==='banned')?'الحساب ده محظور.':'الكود مش صح. اتأكد منه وجرب تاني.';
+    setMsg(msg,'lp-code-msg err',(err==='banned')?'الحساب ده محظور.':'الكود مش صح. اتأكد منه وجرب تاني.');
   }).then(function(){go.disabled=false;go.textContent='استرجع وادخل'});
  };
  if(location.hash==='#code')open(true);
