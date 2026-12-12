@@ -3,7 +3,9 @@
  var SENTS=[
   {de:'Um fünf gehe ich nach Hause.', ar:'الساعة خمسة بروح البيت.', au:'a1k7t1-g2-s1.mp3'},
   {de:'Ich fahre mit dem Bus zur Arbeit.', ar:'بروح الشغل بالأتوبيس.', au:'a1k7t1-g3-s1.mp3'},
-  {de:'Kann ich mit Kreditkarte zahlen?', ar:'أقدر أدفع بكارت الائتمان؟', au:'a1k7t2-g3-s2.mp3'}
+  {de:'Kann ich mit Kreditkarte zahlen?', ar:'أقدر أدفع بكارت الائتمان؟', au:'a1k7t2-g3-s2.mp3'},
+  {de:'Ich spreche mit der Kollegin.', ar:'بتكلم مع الزميلة.', au:'a1k7t1-g3-s2.mp3'},
+  {de:'Ich rede gern mit meinen Kollegen.', ar:'بحب أتكلم مع زمايلي.', au:'a1k7t2-g4-s2.mp3'}
  ];
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
  var voice=null;
