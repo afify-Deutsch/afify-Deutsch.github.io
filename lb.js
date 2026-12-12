@@ -31,11 +31,12 @@ window.LB=(function(){
   return {id:r.id,secret:r.secret,nickname:r.nickname,xp:r.xp||0,code:r.recovery_code,progress:r.progress||[],created:!!r.created}})}
  function setPin(id,secret,pin,oldPin){return rpc('set_pin',{p_id:id,p_secret:secret,p_pin:pin,p_old_pin:oldPin||null})}
  function pinStatus(id,secret){return rpc('pin_status',{p_id:id,p_secret:secret})}
+ function ownerStats(id,secret){return rpc('admin_owner_stats',{p_id:id,p_secret:secret})}
  function board(period){return rpc('get_leaderboard',{p_period:period})}
  function adminStatus(){return rpc('admin_status',{})}
  function adminSetPassword(pw){return rpc('admin_set_password',{p_password:pw})}
  function adminList(pw){return rpc('admin_list',{p_password:pw})}
  function adminBan(pw,id,ban){return rpc('admin_ban',{p_password:pw,p_id:id,p_ban:ban})}
  function adminDelete(pw,id){return rpc('admin_delete',{p_password:pw,p_id:id})}
- return{player:player,register:register,pinEnter:pinEnter,setPin:setPin,pinStatus:pinStatus,restore:restore,applyRestore:applyRestore,rotate:rotate,sync:sync,syncNow:syncNow,board:board,adminStatus:adminStatus,adminSetPassword:adminSetPassword,adminList:adminList,adminBan:adminBan,adminDelete:adminDelete};
+ return{player:player,register:register,pinEnter:pinEnter,setPin:setPin,pinStatus:pinStatus,ownerStats:ownerStats,restore:restore,applyRestore:applyRestore,rotate:rotate,sync:sync,syncNow:syncNow,board:board,adminStatus:adminStatus,adminSetPassword:adminSetPassword,adminList:adminList,adminBan:adminBan,adminDelete:adminDelete};
 })();

@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إحصاءات</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css?v=33">
+<style>
+body{background:#0b1226;color:#eef2ff;font:16px/1.6 "Segoe UI",Tahoma,system-ui,sans-serif;margin:0}
+.ow{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.ow h1{font-size:21px;margin:6px 0 14px}
+.ow .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ow .kpi{background:rgba(20,30,61,.72);border:1.5px solid #26345f;border-radius:16px;padding:12px 14px}
+.ow .kpi b{display:block;font-size:30px;line-height:1.1;color:#fbbf24}
+.ow .kpi span{font-size:13.5px;color:#a9b6dc}
+.ow table{width:100%;border-collapse:collapse;font-size:14px}
+.ow th,.ow td{padding:9px 6px;border-bottom:1px solid #26345f;text-align:right}
+.ow th{color:#a9b6dc;font-weight:700;font-size:12.5px}
+.ow td.n{font-weight:800}
+.ow td.d{font-size:12px;color:#a9b6dc;white-space:nowrap}
+.ow .empty{padding:20px 0;color:#a9b6dc}
+</style></head>
+<body>
+<script src="lb.js?v=35"></script>
+<script src="gate.js?v=1"></script>
+<div class="ow" id="app"></div>
+<script>
+(function(){
+ var app=document.getElementById('app'),p=LB.player();
+ function out(){location.replace('index.html')}
+ if(!p||!LB.ownerStats){out();return}
+ LB.ownerStats(p.id,p.secret).then(function(d){
+  if(!d||typeof d!=='object'||!d.players){out();return}
+  var h='<h1>👥 استخدام المنصة</h1><div class="kpis">'+
+    '<div class="kpi"><b>'+d.total+'</b><span>إجمالي المسجلين</span></div>'+
+    '<div class="kpi"><b>'+d.active7+'</b><span>نشِطوا في آخر ٧ أيام</span></div></div>';
+  if(!d.players.length){h+='<p class="empty">مفيش مسجلين لسه.</p>'}
+  else{
+   h+='<table><thead><tr><th>الاسم</th><th>XP</th><th>سجّل</th><th>آخر نشاط</th></tr></thead><tbody>';
+   d.players.forEach(function(r){
+    h+='<tr><td class="n">'+esc(r.nickname)+'</td><td>⚡ '+r.xp+'</td><td class="d">'+fd(r.joined)+'</td><td class="d">'+fd(r.last_active)+'</td></tr>';
+   });
+   h+='</tbody></table>';
+  }
+  app.innerHTML=h;
+ }).catch(out);
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+ function fd(s){try{var d=new Date(s);return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return s||'-'}}
+})();
+</script>
+</body></html>

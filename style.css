@@ -168,3 +168,5 @@ html[data-theme=light] table.gt b{color:#b45309}
  .gtwrap{padding:8px 6px 4px}
  .gttitle{font-size:13px}
 }
+
+.credit{margin:16px 0 30px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--ink2,#8b96b8);opacity:.75}
