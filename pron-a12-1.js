@@ -1,7 +1,7 @@
 /* A1.2 Kapitel 1 — تمرين نطق (تجربة). كله في المتصفح: مفيش صوت بيترفع على سيرفر. */
 (function(){
  var SENTS=[
-  {de:'Um fünf gehe ich nach Hause.', ar:'الساعة خمسة بروح البيت.', au:'a1k7t1-g2-s1.mp3'},
+  {de:'Um fünf Uhr gehe ich nach Hause.', ar:'الساعة خمسة بروح البيت.', au:'a1k7t1-g2-s1.mp3'},
   {de:'Ich fahre mit dem Bus zur Arbeit.', ar:'بروح الشغل بالأتوبيس.', au:'a1k7t1-g3-s1.mp3'},
   {de:'Kann ich mit Kreditkarte zahlen?', ar:'أقدر أدفع بكارت الائتمان؟', au:'a1k7t2-g3-s2.mp3'},
   {de:'Ich spreche mit der Kollegin.', ar:'بتكلم مع الزميلة.', au:'a1k7t1-g3-s2.mp3'},
