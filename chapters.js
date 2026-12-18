@@ -23,6 +23,6 @@ window.LEVELS = [
   {n:5,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:true,href:'a12-kapitel-5.html'},
   {n:6,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:true,href:'a12-kapitel-6.html'}
  ]},
- {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, chapters:window.CHAPTERS.map(function(c){
+ {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, pruefung:{href:'a2-pruefung.html',title:'Abschlusstest',de:'Kapitel 1–6 · 100 Punkte',pts:100}, chapters:window.CHAPTERS.map(function(c){
    return {n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}}) }
 ];

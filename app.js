@@ -109,6 +109,7 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
    else if(ch.ready&&ch.href&&req)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
    else a=el('div','chbtn lock','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>Bald</em>');
    a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
+  if(L.pruefung){var pe=el('a','chbtn exambtn','<b>🎓</b><span>'+esc(L.pruefung.title)+'<br><span class="de sm">'+esc(L.pruefung.de)+'</span></span><em>'+L.pruefung.pts+' P · ←</em>');pe.href=L.pruefung.href;lv.appendChild(pe)}
  });
  root.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
  return;
@@ -298,6 +299,7 @@ function gtTable(t){var w=el('div','gtwrap');
    td.innerHTML='<span dir="auto">'+esc(cell).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'</span>';tr.appendChild(td)});
   tb.appendChild(tr)});
  w.appendChild(tb);return w}
+if(PAGE==='exam')return;
 C.words=C.words.map(norm);
 var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
 root.appendChild(hb);
@@ -482,6 +484,7 @@ if(C.writing){
  mt.onclick=function(){var show=md.style.display==='none';md.style.display=show?'block':'none';mt.textContent=show?'🙈 اخفي النموذج':'📄 اعرض النموذج';if(show)speak(W.model,1)};
 }
 c=card('قاموس الفصل','🔎 قاموس كلمات الفصل','c-dict','dict');dictList(c,C.words,null);
+if(/\/kapitel-\d+\.html$/.test(location.pathname)){var exl=el('a','btn exambtn','🎓 Abschlusstest A2.1 — 100 Punkte · امتحان الفصول الستة');exl.href='a2-pruefung.html';root.appendChild(exl)}
 root.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
 root.appendChild(fbCard());
 })();
