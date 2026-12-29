@@ -88,8 +88,8 @@
   function drawAufgabe(teil, a) {
     var c = el('section', 'card');
     c.appendChild(el('p', 'label', 'Aufgabe ' + a.n + ' · ' + esc(teil.name) + ' · ' + a.pts + ' Punkte'));
-    c.appendChild(el('h2', '', esc(a.title)));
-    if (a.de) c.appendChild(el('p', 'de-line', de(a.de)));
+    c.appendChild(el('h2', '', '<span dir="ltr">' + esc(a.title) + '</span>'));
+    if (a.de) c.appendChild(el('p', 'de-line', '<span dir="ltr">' + esc(a.de) + '</span>'));
     if (a.ar) c.appendChild(el('p', 'note', esc(a.ar)));
     if (a.type === 'gapbox' && a.box) {
       var box = el('div', 'ex-box');
@@ -130,8 +130,8 @@
   function drawWrite(teil, a) {
     var c = el('section', 'card');
     c.appendChild(el('p', 'label', 'Aufgabe ' + a.n + ' · ' + esc(teil.name) + ' · ' + a.pts + ' Punkte'));
-    c.appendChild(el('h2', '', esc(a.title)));
-    c.appendChild(el('p', 'de-line', de(a.de)));
+    c.appendChild(el('h2', '', '<span dir="ltr">' + esc(a.title) + '</span>'));
+    c.appendChild(el('p', 'de-line', '<span dir="ltr">' + esc(a.de) + '</span>'));
     c.appendChild(el('p', 'note', esc(a.ar)));
     var t = el('textarea', 'ex-ta'); t.dir = 'ltr'; t.rows = 8;
     t.value = A(teil.key + ':write');
