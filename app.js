@@ -102,6 +102,11 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
  var LV=window.LEVELS||[{tag:'A2.1',note:'الفصول من ١ لـ ٦',chapters:CHAPTERS.map(function(c){return{n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}})}];
  LV.forEach(function(L){
   var lv=card('المستوى','<span class="badge">'+esc(L.tag)+'</span> '+esc(L.note||''),'c-lv');
+  var prs=(L.pruefungen||(L.pruefung?[L.pruefung]:[]));
+  function addExam(pr){
+   var pe=el('a','chbtn exambtn','<b>🎓</b><span><span class="exl">'+esc(pr.ar||'امتحان')+'</span><b class="ext">'+esc(pr.title)+'</b><span class="de sm">'+esc(pr.de)+'</span></span><em>'+pr.pts+' P · ←</em>');
+   pe.href=pr.href;lv.appendChild(pe);
+  }
   L.chapters.forEach(function(ch,i){
    var req=UNLOCK[i+1]||0,a;
    var passed={};try{passed=JSON.parse(localStorage.getItem('a22pass')||'{}')}catch(e){}
@@ -112,8 +117,9 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
    else if(ch.ready&&ch.href&&ch.needs&&!needOk)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>بعد النجاح في الامتحان</em>');
    else if(ch.ready&&ch.href&&!examLevel&&req)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
    else a=el('div','chbtn lock','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>Bald</em>');
-   a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
-  (L.pruefungen||(L.pruefung?[L.pruefung]:[])).forEach(function(pr){var pe=el('a','chbtn exambtn','<b>🎓</b><span>'+esc(pr.title)+'<br><span class="de sm">'+esc(pr.de)+'</span></span><em>'+pr.pts+' P · ←</em>');pe.href=pr.href;lv.appendChild(pe)});
+   a.style.setProperty('--c',cols[i%6]);lv.appendChild(a);
+   prs.forEach(function(pr){if(pr.after===ch.n)addExam(pr)})});
+  prs.forEach(function(pr){if(!pr.after)addExam(pr)});
  });
  root.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
  return;
