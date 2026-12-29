@@ -36,20 +36,6 @@
     return true;
   }
 
-  /* ---------- theme toggle + back link ---------- */
-  var bar = el('div', 'topbar');
-  var back = el('a', 'btn backbtn', '← كل الفصول'); back.href = 'platform.html'; bar.appendChild(back);
-  var xpe = el('span', 'pill xp', '⚡ XP ' + (localStorage.getItem('xp') || 0)); bar.appendChild(xpe);
-  var tb = el('button', 'pill', '🌙 ليلي'); tb.type = 'button';
-  tb.onclick = function () {
-    var d = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', d);
-    try { localStorage.setItem('theme', d); } catch (e) { }
-    tb.textContent = d === 'dark' ? '🌙 ليلي' : '☀️ نهاري';
-  };
-  bar.appendChild(tb);
-  host.appendChild(bar);
-
   /* ---------- hero ---------- */
   var hero = el('div', 'hero-box',
     '<h1>' + esc(M.level) + ' · ' + esc(M.title) + '</h1>' +
