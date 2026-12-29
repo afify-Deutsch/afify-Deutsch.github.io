@@ -23,6 +23,18 @@ window.LEVELS = [
   {n:5,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:true,href:'a12-kapitel-5.html'},
   {n:6,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:true,href:'a12-kapitel-6.html'}
  ]},
- {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, pruefung:{href:'a2-pruefung.html',title:'Abschlusstest',de:'Kapitel 1–6 · 100 Punkte',pts:100}, chapters:window.CHAPTERS.map(function(c){
-   return {n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}}) }
+ {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, chapters:window.CHAPTERS.map(function(c){
+   return {n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}}) },
+ {tag:'A2.2', note:'Netzwerk neu A2.2 · الفصول ٧–١٢', gate:true,
+  pruefungen:[{href:'a22-pruefung-78.html',title:'Test 1',de:'Kapitel 7–8 · 100 Punkte',pts:100},
+              {href:'a22-pruefung-910.html',title:'Test 2',de:'Kapitel 9–10 · 100 Punkte',pts:100},
+              {href:'a22-pruefung-712.html',title:'Abschlusstest',de:'Kapitel 7–12 · 100 Punkte',pts:100}],
+  chapters:[
+   {n:7,title:'مشاوير ومواصلات',de:'Ganz schön mobil',ready:true,href:'kapitel-7.html',gate:true},
+   {n:8,title:'اتعلمت إزاي؟',de:'Gelernt ist gelernt!',ready:true,href:'kapitel-8.html',gate:true},
+   {n:9,title:'رياضة ورياضة',de:'Sportlich, sportlich',ready:true,href:'kapitel-9.html',gate:true,needs:'p78'},
+   {n:10,title:'نعيش مع بعض',de:'Zusammen leben',ready:true,href:'kapitel-10.html',gate:true,needs:'p78'},
+   {n:11,title:'الوقت بيعدّي',de:'Wie die Zeit vergeht!',ready:true,href:'kapitel-11.html',gate:true,needs:'p910'},
+   {n:12,title:'تسلية حلوة',de:'Gute Unterhaltung!',ready:true,href:'kapitel-12.html',gate:true,needs:'p910'}
+  ]}
 ];

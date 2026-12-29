@@ -104,12 +104,15 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
   var lv=card('المستوى','<span class="badge">'+esc(L.tag)+'</span> '+esc(L.note||''),'c-lv');
   L.chapters.forEach(function(ch,i){
    var req=UNLOCK[i+1]||0,a;
-   var open=ch.ready&&ch.href&&(unlockAll()||XP.get()>=req);
+   var passed={};try{passed=JSON.parse(localStorage.getItem('a22pass')||'{}')}catch(e){}
+   var needOk=!ch.needs||passed[ch.needs]!=null;
+   var open=ch.ready&&ch.href&&needOk&&(ch.needs?true:(unlockAll()||XP.get()>=req));
    if(open){a=el('a','chbtn','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>←</em>');a.href=ch.href}
+   else if(ch.ready&&ch.href&&ch.needs&&!needOk)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>بعد النجاح في الامتحان</em>');
    else if(ch.ready&&ch.href&&req)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
    else a=el('div','chbtn lock','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>Bald</em>');
    a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
-  if(L.pruefung){var pe=el('a','chbtn exambtn','<b>🎓</b><span>'+esc(L.pruefung.title)+'<br><span class="de sm">'+esc(L.pruefung.de)+'</span></span><em>'+L.pruefung.pts+' P · ←</em>');pe.href=L.pruefung.href;lv.appendChild(pe)}
+  (L.pruefungen||(L.pruefung?[L.pruefung]:[])).forEach(function(pr){var pe=el('a','chbtn exambtn','<b>🎓</b><span>'+esc(pr.title)+'<br><span class="de sm">'+esc(pr.de)+'</span></span><em>'+pr.pts+' P · ←</em>');pe.href=pr.href;lv.appendChild(pe)});
  });
  root.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
  return;
@@ -484,7 +487,7 @@ if(C.writing){
  mt.onclick=function(){var show=md.style.display==='none';md.style.display=show?'block':'none';mt.textContent=show?'🙈 اخفي النموذج':'📄 اعرض النموذج';if(show)speak(W.model,1)};
 }
 c=card('قاموس الفصل','🔎 قاموس كلمات الفصل','c-dict','dict');dictList(c,C.words,null);
-if(/\/kapitel-\d+\.html$/.test(location.pathname)){var exl=el('a','btn exambtn','🎓 Abschlusstest A2.1 — 100 Punkte · امتحان الفصول الستة');exl.href='a2-pruefung.html';root.appendChild(exl)}
+
 root.appendChild(el('p','note','المحتوى من تأليفنا على نفس موضوعات ومستوى الكتاب، من غير نسخ أي صفحات أو صوتيات منه. النقاط بتتحفظ على جهازك.'));
 root.appendChild(fbCard());
 })();
