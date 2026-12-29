@@ -104,7 +104,7 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
   var lv=card('المستوى','<span class="badge">'+esc(L.tag)+'</span> '+esc(L.note||''),'c-lv');
   var prs=(L.pruefungen||(L.pruefung?[L.pruefung]:[]));
   function addExam(pr){
-   var pe=el('a','chbtn exambtn','<b>🎓</b><span><span class="exl">'+esc(pr.ar||'امتحان')+'</span><b class="ext">'+esc(pr.title)+'</b><span class="de sm">'+esc(pr.de)+'</span></span><em>'+pr.pts+' P · ←</em>');
+   var pe=el('a','chbtn exambtn','<b>🎓</b><span><span class="exl">'+esc(pr.ar||'امتحان')+'</span><span class="ext">'+esc(pr.title)+'</span><span class="de sm">'+esc(pr.de)+'</span></span><em>←</em>');
    pe.href=pr.href;lv.appendChild(pe);
   }
   L.chapters.forEach(function(ch,i){
