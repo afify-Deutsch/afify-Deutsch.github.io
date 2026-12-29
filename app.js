@@ -106,10 +106,11 @@ var rvl=el('a','btn revbtn','🔁 مراجعة الكلمات اللي محتا�
    var req=UNLOCK[i+1]||0,a;
    var passed={};try{passed=JSON.parse(localStorage.getItem('a22pass')||'{}')}catch(e){}
    var needOk=!ch.needs||passed[ch.needs]!=null;
-   var open=ch.ready&&ch.href&&needOk&&(ch.needs?true:(unlockAll()||XP.get()>=req));
+   var examLevel=!!(L.pruefungen||L.pruefung);
+   var open=ch.ready&&ch.href&&needOk&&(examLevel||ch.needs?true:(unlockAll()||XP.get()>=req));
    if(open){a=el('a','chbtn','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>←</em>');a.href=ch.href}
    else if(ch.ready&&ch.href&&ch.needs&&!needOk)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>بعد النجاح في الامتحان</em>');
-   else if(ch.ready&&ch.href&&req)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
+   else if(ch.ready&&ch.href&&!examLevel&&req)a=el('div','chbtn lock','<b>🔒</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>يفتح عند '+req+' XP</em>');
    else a=el('div','chbtn lock','<b>'+ch.n+'</b><span>'+esc(ch.title)+'<br><span class="de sm">'+esc(ch.de)+'</span></span><em>Bald</em>');
    a.style.setProperty('--c',cols[i%6]);lv.appendChild(a)});
   (L.pruefungen||(L.pruefung?[L.pruefung]:[])).forEach(function(pr){var pe=el('a','chbtn exambtn','<b>🎓</b><span>'+esc(pr.title)+'<br><span class="de sm">'+esc(pr.de)+'</span></span><em>'+pr.pts+' P · ←</em>');pe.href=pr.href;lv.appendChild(pe)});
