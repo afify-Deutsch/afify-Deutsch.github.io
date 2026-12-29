@@ -7,24 +7,28 @@ window.CHAPTERS = [
  {n:6,title:'عوالم الشغل',de:'Arbeitswelten',ready:true}
 ];
 window.LEVELS = [
- {tag:'A1.1', note:'Netzwerk neu A1.1 · الفصول ١–٦', chapters:[
+ {tag:'A1.1', note:'Netzwerk neu A1.1 · الفصول ١–٦', pruefungen:[{href:'a11-pruefung-12.html',title:'Test 1',de:'Kapitel 1–2 · 100 Punkte',pts:100},{href:'a11-pruefung-34.html',title:'Test 2',de:'Kapitel 3–4 · 100 Punkte',pts:100},{href:'a11-pruefung-16.html',title:'Abschlusstest',de:'Kapitel 1–6 · 100 Punkte',pts:100}],
+  chapters:[
   {n:1,title:'أهلاً! التعرّف بالنفس',de:'Guten Tag!',ready:true,href:'a1-kapitel-1.html'},
   {n:2,title:'أصحاب وزمايل وشغل',de:'Freunde, Kollegen und ich',ready:true,href:'a1-kapitel-2.html'},
-  {n:3,title:'في هامبورج',de:'In Hamburg',ready:true,href:'a1-kapitel-3.html'},
-  {n:4,title:'بالهنا والشفا',de:'Guten Appetit!',ready:true,href:'a1-kapitel-4.html'},
-  {n:5,title:'اليوم والعيلة',de:'Alltag und Familie',ready:true,href:'a1-kapitel-5.html'},
-  {n:6,title:'وقت مع الأصحاب',de:'Zeit mit Freunden',ready:true,href:'a1-kapitel-6.html'}
+  {n:3,title:'في هامبورج',de:'In Hamburg',ready:true,href:'a1-kapitel-3.html',needs:'a11-p12'},
+  {n:4,title:'بالهنا والشفا',de:'Guten Appetit!',ready:true,href:'a1-kapitel-4.html',needs:'a11-p12'},
+  {n:5,title:'اليوم والعيلة',de:'Alltag und Familie',ready:true,href:'a1-kapitel-5.html',needs:'a11-p34'},
+  {n:6,title:'وقت مع الأصحاب',de:'Zeit mit Freunden',ready:true,href:'a1-kapitel-6.html',needs:'a11-p34'}
  ]},
- {tag:'A1.2', note:'Netzwerk neu A1.2 · الفصول ١–٦', chapters:[
+ {tag:'A1.2', note:'Netzwerk neu A1.2 · الفصول ١–٦', pruefungen:[{href:'a12-pruefung-12.html',title:'Test 1',de:'Kapitel 1–2 · 100 Punkte',pts:100},{href:'a12-pruefung-34.html',title:'Test 2',de:'Kapitel 3–4 · 100 Punkte',pts:100},{href:'a12-pruefung-16.html',title:'Abschlusstest',de:'Kapitel 1–6 · 100 Punkte',pts:100}],
+  chapters:[
   {n:1,title:'شغل كل يوم',de:'Arbeitsalltag',ready:true,href:'a12-kapitel-1.html'},
   {n:2,title:'لائق وصحّي',de:'Fit und gesund',ready:true,href:'a12-kapitel-2.html'},
-  {n:3,title:'شقتي',de:'Meine Wohnung',ready:true,href:'a12-kapitel-3.html'},
-  {n:4,title:'دراسة وشغل',de:'Studium und Beruf',ready:true,href:'a12-kapitel-4.html'},
-  {n:5,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:true,href:'a12-kapitel-5.html'},
-  {n:6,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:true,href:'a12-kapitel-6.html'}
+  {n:3,title:'شقتي',de:'Meine Wohnung',ready:true,href:'a12-kapitel-3.html',needs:'a12-p12'},
+  {n:4,title:'دراسة وشغل',de:'Studium und Beruf',ready:true,href:'a12-kapitel-4.html',needs:'a12-p12'},
+  {n:5,title:'الجاكيت عاجبني',de:'Die Jacke gefällt mir!',ready:true,href:'a12-kapitel-5.html',needs:'a12-p34'},
+  {n:6,title:'يلا إجازة',de:'Ab in den Urlaub!',ready:true,href:'a12-kapitel-6.html',needs:'a12-p34'}
  ]},
- {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true, chapters:window.CHAPTERS.map(function(c){
-   return {n:c.n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+c.n+'.html',gate:true}}) },
+ {tag:'A2.1', note:'Netzwerk neu A2.1 · الفصول ١–٦', gate:true,
+  pruefungen:[{href:'a21-pruefung-12.html',title:'Test 1',de:'Kapitel 1–2 · 100 Punkte',pts:100},{href:'a21-pruefung-34.html',title:'Test 2',de:'Kapitel 3–4 · 100 Punkte',pts:100},{href:'a21-pruefung-16.html',title:'Abschlusstest',de:'Kapitel 1–6 · 100 Punkte',pts:100}],
+  chapters:[1,2,3,4,5,6].map(function(n){var c=window.CHAPTERS[n-1];
+   return {n:n,title:c.title,de:c.de,ready:c.ready,href:'kapitel-'+n+'.html',gate:true,needs:n>=5?'a21-p34':(n>=3?'a21-p12':null)}}) },
  {tag:'A2.2', note:'Netzwerk neu A2.2 · الفصول ٧–١٢', gate:true,
   pruefungen:[{href:'a22-pruefung-78.html',title:'Test 1',de:'Kapitel 7–8 · 100 Punkte',pts:100},
               {href:'a22-pruefung-910.html',title:'Test 2',de:'Kapitel 9–10 · 100 Punkte',pts:100},
