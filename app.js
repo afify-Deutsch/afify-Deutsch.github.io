@@ -306,7 +306,7 @@ function gtTable(t){var w=el('div','gtwrap');
 if(PAGE==='exam')return;
 C.words=C.words.map(norm);
 var CK=(C.xpKey||C.id);
-var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips">'+(C.part?'<span class="chip part">'+esc(C.part)+'</span>':'')+'<span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
+var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips">'+(C.part?'<span class="chip part" dir="ltr">'+esc(C.part)+'</span>':'')+'<span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
 root.appendChild(hb);
 if(C.nav){var nb=el('a','btn navbtn',(C.nav.label||'Teil wechseln'));nb.href=C.nav.href;root.appendChild(nb)}
 if(C.hero){var img=el('img','hero');img.src=C.hero;img.alt='رسم توضيحي';root.appendChild(img)}
