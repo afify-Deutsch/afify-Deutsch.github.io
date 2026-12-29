@@ -305,12 +305,15 @@ function gtTable(t){var w=el('div','gtwrap');
  w.appendChild(tb);return w}
 if(PAGE==='exam')return;
 C.words=C.words.map(norm);
-var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips"><span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
+var CK=(C.xpKey||C.id);
+var hb=el('div','hero-box','<h1>'+esc(C.title)+'</h1>'+(C.de?'<p class="hde">Kapitel '+C.id+' · '+esc(C.de)+'</p>':'')+'<p>'+esc(C.intro)+'</p><div class="chips">'+(C.part?'<span class="chip part">'+esc(C.part)+'</span>':'')+'<span class="chip">'+esc(C.level)+'</span><span class="chip">'+C.words.length+' كلمة</span></div>');
 root.appendChild(hb);
+if(C.nav){var nb=el('a','btn navbtn','↔ '+(C.nav.label||'Teil wechseln'));nb.href=C.nav.href;root.appendChild(nb)}
 if(C.hero){var img=el('img','hero');img.src=C.hero;img.alt='رسم توضيحي';root.appendChild(img)}
 document.title=C.title+' | Deutsch mit Ahmed';
 var toc=el('div','toc');
-[['#words','📇 الكلمات'],['#gram','📐 القواعد'],['#phr','💬 جمل'],['#quiz','١ اختبار'],['#match','٢ توصيل'],['#pics','٣ صور'],['#listen','🎧 Hören'],['#write','٤ كتابة'],['#dict','🔎 قاموس']].forEach(function(x){var a=el('a','',x[1]);a.href=x[0];toc.appendChild(a)});
+var has={'#words':1,'#gram':!!(C.grammar&&C.grammar.length),'#phr':!!(C.phrases&&C.phrases.length),'#quiz':!!(C.quiz&&C.quiz.length),'#match':!!(C.match&&C.match.length),'#pics':!!(C.pics&&C.pics.length),'#listen':!!(C.listening&&C.listening.length),'#write':!!C.writing,'#dict':1};
+[['#words','📇 الكلمات'],['#gram','📐 القواعد'],['#phr','💬 جمل'],['#quiz','١ اختبار'],['#match','٢ توصيل'],['#pics','٣ صور'],['#listen','🎧 Hören'],['#write','٤ كتابة'],['#dict','🔎 قاموس']].forEach(function(x){if(!has[x[0]])return;var a=el('a','',x[1]);a.href=x[0];toc.appendChild(a)});
 root.appendChild(toc);
 function front(w){return gtag(w.de)+'<span class="em">'+emoji(w)+'</span>'+de(w.de)}
 function topicsOf(){if(!C.topics)return [{t:null,words:C.words}];
@@ -383,7 +386,7 @@ function quiz(i,score){
  var box=el('div','opts'),fb=el('div'),done=false;
  q.options.forEach(function(o,k){var b=el('button','opt');b.type='button';b.setAttribute('dir','auto');b.textContent=o;
   b.onclick=function(){if(done)return;done=true;var ok=k===q.correct,got=false;
-   if(ok){score++;got=xp(10,'q'+C.id+':'+qi)}
+   if(ok){score++;got=xp(10,'q'+CK+':'+qi)}
    [].forEach.call(box.children,function(x,j){x.className='opt'+(j===q.correct?' ok':j===k?' no':' dim')});
    fb.appendChild(el('p',ok?'good':'bad-t',ok?(got?'صح! ✅ +10 XP':'صح! ✅ (نقاطها اتحسبت قبل كده)'):'غلط ❌ الصح: '+esc(q.options[q.correct])));
    fb.appendChild(el('p','',esc(q.why)));
@@ -402,7 +405,7 @@ function match(){
   b.onclick=function(){if(b.disabled)return;if(sel!=null)lb[sel].className='mi';sel=i;b.className='mi sel'}});
  shuffle(P.map(function(_,i){return i})).forEach(function(i){var b=el('button','mi');b.type='button';b.textContent=P[i].ar;rb[i]=b;R.appendChild(b);
   b.onclick=function(){if(sel==null||b.disabled)return;
-   if(sel===i){lb[i].className='mi done';b.className='mi done';lb[i].disabled=b.disabled=true;sel=null;got++;xp(5,'m'+C.id+':'+i);
+   if(sel===i){lb[i].className='mi done';b.className='mi done';lb[i].disabled=b.disabled=true;sel=null;got++;xp(5,'m'+CK+':'+i);
     if(got===P.length){var f=el('div');f.appendChild(el('p','good','برافو! وصلت الكلمات كلها صح. 🎉'));var r=el('button','btn','العب تاني');r.onclick=match;f.appendChild(r);mb.appendChild(f)}}
    else{var a=lb[sel];a.className='mi bad';b.className='mi bad';sel=null;setTimeout(function(){if(!a.disabled)a.className='mi';if(!b.disabled)b.className='mi'},600)}}});
  mb.appendChild(grid)}
@@ -428,7 +431,7 @@ if(C.pics&&C.pics.length){
    return f===b||f===bare}
   function check(){if(item.className.indexOf('done')>-1)return;
    if(accept(inp.value)){item.className='picitem done';inp.disabled=true;ok.disabled=true;
-    var got=xp(5,'p'+C.id+':'+pi);
+    var got=xp(5,'p'+CK+':'+pi);
     res.appendChild(el('p','good',(got?'صح! +5 XP ':'صح! ')+'الإجابة: '+base()));
     var spk=el('button','sp','🔊');spk.type='button';spk.onclick=function(){speak(base(),1)};res.appendChild(spk)}
    else{res.innerHTML='';res.appendChild(el('p','bad-t','لأ، جرب تاني. راجع كروت الكلمات 👆'))}}
@@ -480,7 +483,7 @@ if(C.writing){
   if(nocap.length)wres.appendChild(el('p','bad-t','جمل مش بدأة بحرف كبير: '+nocap.map(esc).join(' | ')));
   if(noend.length)wres.appendChild(el('p','bad-t','جمل من غير نقطة أو علامة في الآخر: '+noend.map(esc).join(' | ')));
   if(!nocap.length&&!noend.length&&sents.length)wres.appendChild(el('p','good','بدايات الجمل وعلامات الآخر تمام ✅'));
-  if(okS&&okH){if(xp(20,'w'+C.id))wres.appendChild(el('p','good','+20 XP على موضوعك! 🎉'))}
+  if(okS&&okH){if(xp(20,'w'+CK))wres.appendChild(el('p','good','+20 XP على موضوعك! 🎉'))}
   else wres.appendChild(el('p','note','لو وصلت '+W.min+' جمل و'+W.hits+' كلمات من الفصل هتاخد 20 XP.'));
  };
  var mt=el('button','pill','📄 اعرض النموذج');mt.type='button';c.appendChild(mt);

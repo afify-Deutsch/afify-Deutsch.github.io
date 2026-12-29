@@ -1,7 +1,7 @@
 /* A2.2 — Kapitel-Gate: exam-based unlocking (Ahmed, 29 Dec 2026).
    K7–K8 open. Pass the (7+8) test to open K9–K10. Pass the (9+10) test to open K11–K12. */
 (function () {
-  var m = location.pathname.match(/kapitel-(\d+)\.html/);
+  var m = location.pathname.match(/kapitel-(\d+)(-t2)?\.html/);
   if (!m) return;
   var n = parseInt(m[1], 10);
   var need = null, exam = null, examTitle = '';
