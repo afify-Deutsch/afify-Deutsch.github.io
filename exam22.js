@@ -189,7 +189,7 @@
     var r = el('div', 'ex-result');
     var ok = ST.score >= M.pass;
     r.appendChild(el('p', 'label', 'Ergebnis'));
-    r.appendChild(el('h2', '', (ok ? '✅ ' : '❌ ') + ST.score + ' / ' + M.total + ' Punkte'));
+    r.appendChild(el('h2', '', (ok ? '✅ ' : '❌ ') + '<span dir="ltr">' + ST.score + ' / ' + M.total + ' Punkte</span>'));
     var lines = el('div', 'ex-parts');
     P.teile.forEach(function (t) {
       lines.appendChild(el('p', 'ex-partline', esc(t.name) + ': <b>' + (ST.parts[t.key] || 0) + ' / ' + t.pts + '</b>'));
@@ -203,8 +203,8 @@
     });
     var focus = (M.focus && M.focus[weakest.t.key]) || weakest.t.name;
     if (ok) {
-      msg.appendChild(el('p', 'good', '<b>' + esc(M.msgPass) + '</b>'));
-      msg.appendChild(el('p', '', 'Dein nächstes Ziel: ' + esc(focus) + '. ' + esc(M.msgPassTip || '')));
+      msg.appendChild(el('p', 'good', '<b dir="ltr">' + esc(M.msgPass) + '</b>'));
+      msg.appendChild(el('p', '', '<span dir="ltr">Dein nächstes Ziel: ' + esc(focus) + '. ' + esc(M.msgPassTip || '') + '</span>'));
       if (M.unlock) {
         var nxt = el('a', 'btn nextbtn', 'Weiter zu Kapitel ' + M.unlock + ' →'); nxt.href = 'kapitel-' + M.unlock + '.html';
         msg.appendChild(nxt);
@@ -213,8 +213,8 @@
         msg.appendChild(back2);
       }
     } else {
-      msg.appendChild(el('p', 'bad-t', '<b>' + esc(M.msgFail) + '</b>'));
-      msg.appendChild(el('p', '', 'Schau dir noch einmal ' + esc(focus) + ' an und versuch es dann noch einmal. Du schaffst das!'));
+      msg.appendChild(el('p', 'bad-t', '<b dir="ltr">' + esc(M.msgFail) + '</b>'));
+      msg.appendChild(el('p', '', '<span dir="ltr">Schau dir noch einmal ' + esc(focus) + ' an und versuch es dann noch einmal. Du schaffst das!</span>'));
     }
     r.appendChild(msg);
     foot.appendChild(r);
