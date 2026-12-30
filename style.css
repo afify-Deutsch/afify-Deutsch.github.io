@@ -176,3 +176,18 @@ html[data-theme=light] table.gt b{color:#b45309}
 .chbtn.exambtn .exl{display:block;font-size:12px;font-weight:800;color:#fbbf24;letter-spacing:.2px;margin-bottom:2px}
 .chbtn.exambtn .ext{display:block;font-size:17px;font-weight:800;color:var(--ink)}
 .chbtn.exambtn .de.sm{display:block;font-weight:600}
+
+/* ---------- exam word box, selects, answer feedback ---------- */
+.ex-box{display:block;padding:14px 16px;margin:0 0 18px;border:2px dashed var(--line);border-radius:16px;background:var(--card2)}
+.ex-boxtitle{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:800}
+.ex-chips{display:flex;flex-wrap:wrap;gap:10px}
+.ex-chip{display:inline-flex;align-items:center;padding:8px 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;white-space:nowrap;line-height:1.4}
+.ex-qrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.ex-qrow .ex-q{flex:1 1 220px;margin:0}
+.ex-sel{font:inherit;font-size:16px;font-weight:700;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);direction:ltr;text-align:left;min-width:170px;max-width:100%;cursor:pointer}
+.ex-sel:focus{outline:none;border-color:#3b82f6}
+.ex-sel.ok{border-color:#22c55e;background:rgba(34,197,94,.14)}
+.ex-sel.no{border-color:#ef4444;background:rgba(239,68,68,.14)}
+.ex-ans{margin:8px 0 0;font-size:14px;line-height:1.8;color:#22c55e;font-weight:600}
+html[data-theme=light] .ex-ans{color:#15803d}
+.ex-ans .why{color:var(--ink2);font-weight:500}

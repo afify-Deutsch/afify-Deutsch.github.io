@@ -1,10 +1,103 @@
-/* A2.2 tests — interactive exam renderer. Runs on a22-pruefung-*.html (data-page="exam").
-   Data: window.PRUEFUNG = {meta:{...}, teile:[...]} in a22-p78.js / a22-p910.js / a22-p712.js.
-   Types: 'mix' (multiple choice), 'gapbox' (word box), 'gap' (one gap per item), 'write' (free text). */
+/* A1.1–A2.2 tests — interactive exam renderer. Runs on *-pruefung-*.html (data-page="exam").
+   Data: window.PRUEFUNG = {meta:{...}, teile:[...]} in a11-p12.js etc.
+   Types: 'mix' (multiple choice), 'gapbox' (word box → choose), 'gap' (word bank → choose), 'write' (free text).
+   Grading core is exported as window.EX22 so it can be tested without the DOM. */
 (function () {
+  /* ================= pure grading core ================= */
+  var ART = /^(der|die|das|den|dem|des|ein|eine|einen|einem|eines)\s+/;
+  var ALIAS = [['an dem', 'am'], ['zu der', 'zur'], ['zu dem', 'zum'], ['in dem', 'im'],
+    ['in das', 'ins'], ['bei dem', 'beim'], ['von dem', 'vom'], ['an das', 'ans'],
+    ['auf das', 'aufs'], ['für das', 'fürs'], ['um das', 'ums']];
+
+  function norm(s) {
+    var t = String(s == null ? '' : s).toLowerCase().trim();
+    t = t.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')
+      .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+      .replace(/[.,!?;:„“"'’()\[\]\-–—_\/]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    ALIAS.forEach(function (p) { if (t === p[0]) t = p[1]; });
+    return t;
+  }
+  function vars(s) {
+    var n = norm(s), out = [];
+    if (!n) return out;
+    out.push(n);
+    var b = n.replace(ART, '');
+    if (b && b !== n) out.push(b);
+    return out;
+  }
+  function eq(u, g) {
+    var list = (g == null) ? [] : (typeof g === 'string' ? [g] : g.slice());
+    var uv = vars(u);
+    if (!uv.length) return false;
+    for (var i = 0; i < list.length; i++) {
+      var gv = vars(list[i]);
+      for (var k = 0; k < gv.length; k++) if (uv.indexOf(gv[k]) > -1) return true;
+    }
+    return false;
+  }
+  function answersOf(it) {
+    var g = it.g == null ? [] : (typeof it.g === 'string' ? [it.g] : it.g.slice());
+    return g.concat(it.alt || []);
+  }
+  function firstAns(it) { var a = answersOf(it); return a.length ? a[0] : ''; }
+
+  function writePts(a, txt) {
+    txt = String(txt || '');
+    var n = norm(txt);
+    if (n && n === norm(a.model || '')) return a.pts;            /* the model answer is always full marks */
+    var w = (txt.trim().match(/\S+/g) || []).length;
+    if (w < a.min) return Math.round(a.pts * Math.min(1, w / a.min) * 0.6);
+    var model = norm(a.model || '');
+    var list = (a.hits || []).filter(function (h) { return model.indexOf(norm(h)) > -1; });
+    var need = list.length || 1, hits = 0;
+    list.forEach(function (h) { if (n.indexOf(norm(h)) > -1) hits++; });
+    return Math.round(a.pts * Math.min(1, 0.7 + 0.3 * hits / need));
+  }
+
+  /* grade(P, answers) → {score, parts, items:[{key,ok,pts,max,ans,correct,why}], byKey} */
+  function grade(P, ans) {
+    ans = ans || {};
+    var res = { score: 0, parts: {}, items: [], byKey: {} };
+    (P.teile || []).forEach(function (t) {
+      var pts = 0;
+      (t.aufgaben || []).forEach(function (a) {
+        if (a.type === 'write') {
+          var wk = t.key + ':write', wp = writePts(a, ans[wk]);
+          var wi = { key: wk, ok: wp >= Math.round(a.pts * 0.7), pts: wp, max: a.pts, ans: ans[wk] || '', correct: a.model || '', why: '' };
+          res.items.push(wi); res.byKey[wk] = wi; pts += wp; return;
+        }
+        var good = 0, tot = (a.items || []).length;
+        (a.items || []).forEach(function (it, i) {
+          var key = t.key + ':' + a.n + ':' + i, ok;
+          if (a.type === 'mix') {
+            ok = (ans[key] !== '' && ans[key] != null && String(ans[key]) === String(it.correct));
+          } else {
+            ok = eq(ans[key], answersOf(it));
+          }
+          if (ok) good++;
+          var row = {
+            key: key, ok: ok, ans: ans[key] == null ? '' : ans[key],
+            pts: ok ? 1 : 0, max: 1,
+            correct: a.type === 'mix' ? (it.options || [])[it.correct] : firstAns(it),
+            why: it.why || ''
+          };
+          res.items.push(row); res.byKey[key] = row;
+        });
+        pts += Math.round(a.pts * good / (tot || 1));
+      });
+      res.parts[t.key] = pts; res.score += pts;
+    });
+    return res;
+  }
+
+  window.EX22 = { norm: norm, eq: eq, grade: grade, writePts: writePts, answersOf: answersOf };
+
+  /* ================= renderer ================= */
   var P = window.PRUEFUNG;
   if (!P) return;
   var root = document.getElementById('app');
+  if (!root) return;
   var host = document.createElement('div');
   root.appendChild(host);
   var M = P.meta;
@@ -13,12 +106,9 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function de(s) { return '<span class="de">' + esc(s) + '</span>'; }
-  function norm(s) {
-    return String(s || '').toLowerCase()
-      .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')
-      .replace(/[.,!?;:„“"'’()\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+  function arDe(s) {
+    return esc(s).replace(/[A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9 .,!?'’\-]*/g, function (m) { return '<bdi>' + m + '</bdi>'; });
   }
-  function eq(u, list) { var n = norm(u); if (!n) return false; for (var i = 0; i < list.length; i++) { if (norm(list[i]) === n) return true; } return false; }
 
   var ST = { a: {}, started: Date.now(), submitted: false, score: 0, parts: {} };
   try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.a) ST = raw; } catch (e) { }
@@ -35,6 +125,8 @@
     if (window.LB && window.LB.sync) { try { window.LB.sync(total, Object.keys(done)); } catch (e) { } }
     return true;
   }
+
+  var GR = grade(P, ST.a);   /* recomputed on submit */
 
   /* ---------- hero ---------- */
   var hero = el('div', 'hero-box',
@@ -75,15 +167,27 @@
   function A(key) { if (ST.a[key] == null) ST.a[key] = ''; return ST.a[key]; }
   function setA(key, v) { ST.a[key] = v; save(); }
 
-  function itemPoints(teil, a) {
-    var good = 0, tot = a.items.length;
-    a.items.forEach(function (it, i) {
-      var key = teil.key + ':' + a.n + ':' + i;
-      if (a.type === 'mix') { if (String(A(key)) === String(it.correct)) good++; }
-      else { if (eq(A(key), it.g)) good++; }
+  function aufPts(teil, a) {
+    var pre = teil.key + ':' + a.n + ':', w = teil.key + ':write', s = 0;
+    GR.items.forEach(function (r) {
+      if (r.key.indexOf(pre) === 0 || r.key === w) s += r.pts;
     });
-    return Math.round(a.pts * good / tot);
+    return s;
   }
+
+  /* word bank for a "choose from the list" task: every answer once, in a stable scrambled order */
+  function bankFor(a) {
+    if (a.type === 'gapbox' && a.box && a.box.length) return a.box.slice();
+    var seen = {}, out = [];
+    (a.items || []).forEach(function (it) {
+      answersOf(it).forEach(function (w) {
+        var k = norm(w);
+        if (!seen[k]) { seen[k] = 1; out.push(w); }
+      });
+    });
+    return out.sort(function (x, y) { return hash(x) - hash(y); });
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
 
   function drawAufgabe(teil, a) {
     var c = el('section', 'card');
@@ -91,20 +195,33 @@
     c.appendChild(el('h2', '', '<span dir="ltr">' + esc(a.title) + '</span>'));
     if (a.de) c.appendChild(el('p', 'de-line', '<span dir="ltr">' + esc(a.de) + '</span>'));
     if (a.ar) c.appendChild(el('p', 'note', esc(a.ar)));
-    if (a.type === 'gapbox' && a.box) {
+
+    var choose = (a.type === 'gapbox' || a.type === 'gap');
+    var bank = choose ? bankFor(a) : null;
+    if (choose) {
       var box = el('div', 'ex-box');
-      a.box.forEach(function (w) { box.appendChild(el('span', 'ex-chip', de(w))); });
+      box.appendChild(el('p', 'ex-boxtitle', 'Wörter'));
+      var wrap = el('div', 'ex-chips');
+      bank.forEach(function (w) { wrap.appendChild(el('span', 'ex-chip', de(w))); });
+      box.appendChild(wrap);
       c.appendChild(box);
     }
+
     var list = el('div', 'ex-list');
     a.items.forEach(function (it, i) {
       var key = teil.key + ':' + a.n + ':' + i;
       var row = el('div', 'ex-item');
-      row.appendChild(el('p', 'ex-q', '<b>' + (i + 1) + '.</b> ' + (a.type === 'mix' ? de(it.q) : de(it.t).replace('___', '<i class="gapmark">___</i>'))));
+      var row2 = el('div', 'ex-qrow');
+      row2.appendChild(el('p', 'ex-q', '<b>' + (i + 1) + '.</b> ' + (a.type === 'mix' ? de(it.q) : de(it.t).replace('___', '<i class="gapmark">___</i>'))));
+      var rec = GR.byKey[key];
+
       if (a.type === 'mix') {
         var opts = el('div', 'ex-opts');
         it.options.forEach(function (o, k) {
-          var b = el('button', 'opt' + (String(A(key)) === String(k) ? ' sel' : ''), de(o));
+          var cls = 'opt';
+          if (ST.submitted) { if (k === it.correct) cls += ' ok'; else if (String(A(key)) === String(k)) cls += ' no'; }
+          else if (String(A(key)) === String(k)) cls += ' sel';
+          var b = el('button', cls, de(o));
           b.type = 'button';
           b.onclick = function () {
             if (ST.submitted) return;
@@ -112,18 +229,36 @@
           };
           opts.appendChild(b);
         });
-        row.appendChild(opts);
+        row2.appendChild(opts);
       } else {
-        var inp = el('input', 'ex-in'); inp.type = 'text'; inp.dir = 'ltr'; inp.value = A(key);
-        inp.placeholder = '…';
-        inp.oninput = function () { setA(key, inp.value); };
-        if (ST.submitted) { inp.disabled = true; inp.className = 'ex-in ' + (eq(A(key), it.g) ? 'ok' : 'no'); }
-        row.appendChild(inp);
+        var sel = document.createElement('select');
+        sel.className = 'ex-sel'; sel.dir = 'ltr';
+        var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '— bitte wählen —'; sel.appendChild(o0);
+        var seen = {};
+        bank.concat(answersOf(it)).forEach(function (w) {
+          var kk = norm(w);
+          if (seen[kk]) return; seen[kk] = 1;
+          var o = document.createElement('option'); o.value = w; o.textContent = w; sel.appendChild(o);
+        });
+        sel.value = A(key) || '';
+        if (ST.submitted) {
+          sel.disabled = true;
+          sel.className = 'ex-sel ' + (rec && rec.ok ? 'ok' : 'no');
+        } else {
+          sel.onchange = function () { setA(key, sel.value); };
+        }
+        row2.appendChild(sel);
+      }
+      row.appendChild(row2);
+
+      if (ST.submitted && rec && !rec.ok) {
+        row.appendChild(el('p', 'ex-ans', '<b>الإجابة الصح:</b> ' + de(rec.correct || '') +
+          (rec.why ? ' — <span class="why">' + arDe(rec.why) + '</span>' : '')));
       }
       list.appendChild(row);
     });
     c.appendChild(list);
-    if (ST.submitted) c.appendChild(el('p', 'ex-ptsline', 'النقاط: <b>' + itemPoints(teil, a) + ' / ' + a.pts + '</b>'));
+    if (ST.submitted) c.appendChild(el('p', 'ex-ptsline', 'النقاط: <b dir="ltr">' + aufPts(teil, a) + ' / ' + a.pts + '</b>'));
     return c;
   }
 
@@ -146,18 +281,10 @@
     t.addEventListener('input', paint); paint();
     c.appendChild(count);
     if (ST.submitted) {
-      c.appendChild(el('p', 'ex-ptsline', 'النقاط: <b>' + writePoints(a) + ' / ' + a.pts + '</b>'));
+      c.appendChild(el('p', 'ex-ptsline', 'النقاط: <b dir="ltr">' + aufPts(teil, a) + ' / ' + a.pts + '</b>'));
       c.appendChild(el('div', 'ex-model', '<p class="label">Musterlösung</p><p dir="ltr">' + esc(a.model) + '</p>'));
     }
     return c;
-  }
-  function writePoints(a) {
-    var txt = String(A(a._teil + ':write') || '');
-    var w = (txt.trim().match(/\S+/g) || []).length;
-    if (w < a.min) return Math.round(a.pts * Math.min(1, w / a.min) * 0.6);
-    var hits = 0; (a.hits || []).forEach(function (h) { if (norm(txt).indexOf(norm(h)) > -1) hits++; });
-    var need = (a.hits || []).length || 1;
-    return Math.round(a.pts * Math.min(1, 0.7 + 0.3 * hits / need));
   }
 
   function drawViews() {
@@ -227,15 +354,8 @@
   function submit(auto) {
     if (ST.submitted) return;
     ST.submitted = true; ST.finished = Date.now();
-    ST.score = 0; ST.parts = {};
-    P.teile.forEach(function (t) {
-      var pts = 0;
-      t.aufgaben.forEach(function (a) {
-        a._teil = t.key;
-        pts += (a.type === 'write') ? writePoints(a) : itemPoints(t, a);
-      });
-      ST.parts[t.key] = pts; ST.score += pts;
-    });
+    GR = grade(P, ST.a);
+    ST.score = GR.score; ST.parts = GR.parts;
     if (ST.score >= M.pass) { setPass(M.id, ST.score); xp(40, 'ex22-' + M.id); }
     save(); clearInterval(timer); tick(); refresh();
     foot.scrollIntoView({ behavior: 'smooth' });
