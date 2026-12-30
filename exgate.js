@@ -12,6 +12,9 @@
     pref = 'a21'; lvl = 'A2.1';
   }
   if (!pref || !n) return;
+  /* TEMP (31 Dec 2026): A1.1 Kapitel 3 und 4 sind vorübergehend offen, bis der
+     Prüfungs-Fix live ist und Ahmed Test 1 bestanden hat. Danach diesen Block löschen. */
+  if (pref === 'a11' && (n === 3 || n === 4)) return;
   var need = null, exam = null, examTitle = '';
   if (n >= 5) { need = pref + '-p34'; exam = pref + '-pruefung-34.html'; examTitle = 'Test 2: Kapitel 3–4'; }
   else if (n >= 3) { need = pref + '-p12'; exam = pref + '-pruefung-12.html'; examTitle = 'Test 1: Kapitel 1–2'; }
