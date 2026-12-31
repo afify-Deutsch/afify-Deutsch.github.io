@@ -137,13 +137,16 @@
   host.appendChild(hero);
 
   if (!ST.started || ST.submitted) ST.started = ST.started || Date.now();
+  /* A stale attempt (page opened long ago) must never auto-submit on load — restart the clock. */
+  if (!ST.submitted && Date.now() - ST.started > M.minutes * 60000) { ST.started = Date.now(); save(); }
   var clock = el('p', 'note');
   host.appendChild(clock);
   function tick() {
     if (ST.submitted) { clock.innerHTML = '<b>Zeit: ' + Math.max(1, Math.round(((ST.finished || Date.now()) - ST.started) / 60000)) + ' Minuten</b>'; return; }
     var m = Math.floor((Date.now() - ST.started) / 60000);
     clock.innerHTML = '<b>Zeit: ' + m + ' / ' + M.minutes + ' Minuten</b>';
-    if (m >= M.minutes) submit(true);
+    /* only while the page is actually in front of the user, never from a background reload */
+    if (m >= M.minutes && document.visibilityState === 'visible') submit(true);
   }
   var timer = setInterval(tick, 15000);
 
